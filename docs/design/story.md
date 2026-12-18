@@ -64,11 +64,11 @@ Story B is what the player is actually living, so it carries the emotion. C's la
 
 | Chapter | Course content (ТЭУ A1) | Village problem → project | Lamp relit | Festival (review event) |
 |---|---|---|---|---|
-| 1 · Arrival (spring) | Greetings, people, my/your, home | Ве́ра's overgrown farm; nobody greets the stranger | Farm lamp | **Planting Day**: name every seed you sow |
+| 1 · Arrival (spring) | **The alphabet first** (Museum halls 1–2: read your first real words), then greetings, “this is…”, first nouns, my/your | Ве́ра's overgrown farm; you can't even read the signs; nobody greets the stranger | Museum lamp, then the farm lamp | **Planting Day**: name every seed you sow |
 | 2 · The Market | Food, shopping, numbers, prices | Market half-shuttered; Ёжик's oven cracked | Market lamp | **Bread Fair**: café shifts with spoken orders |
 | 3 · Letters | Reading and writing, family, time | Post office buried in unanswered letters; library closed | Post and library lamps | **Story Night**: Ре́пка told together (everyone pulls the turnip!) |
 | 4 · The Line | Travel, directions, timetables | Station closed; the valley is cut off | Station lamp | **First Train**: listening to announcements, the whole village waves |
-| 5 · Old Script | Reading fluency, the past | Museum tablets tell the valley's founding | Museum lamp | **Restoration Day** at the museum |
+| 5 · The Founding | Reading fluency, the past tense (the museum's deep halls) | The last tablets tell why the valley grew dim | The scholar's hall | **Restoration Day** at the museum |
 | Finale · The Beacon | The full mock exam | The Beacon on the hill | **The Beacon** | **Lantern Night**: the whole valley gathers, every friend you made is there |
 
 **After the finale:** the reopened train line runs to *other valleys*. That's how new languages arrive: a Japanese valley, with its own Ве́ра-like figure, its own lantern word ("little light") for Огонёк, and the same core. Expansion is part of the story, not bolted on.
