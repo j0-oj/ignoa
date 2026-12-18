@@ -26,12 +26,12 @@ export const PLACES: Place[] = [
   { id: 'farm', name: 'My Farm', ru: 'Моя́ фе́рма', open: true, what: 'Crops, animals, the notice board.', pin: 'farm' },
   { id: 'school', name: 'Schoolhouse', ru: 'Шко́ла', open: true, what: 'Lessons by level, then their cave floor.', pin: 'school' },
   { id: 'cave', name: 'The Cave', ru: 'Пеще́ра', open: false, what: 'Reached through a Schoolhouse lesson.', pin: 'cave' },
-  { id: 'museum', name: 'Museum of Old Script', ru: 'Музе́й', open: false, what: 'Letters and reading. Coming soon.', pin: 'museum' },
-  { id: 'market', name: 'Market Street', ru: 'Ры́нок', open: false, what: 'Shops and talking to owners. Coming soon.', pin: 'market' },
-  { id: 'library', name: 'Library', ru: 'Библиоте́ка', open: false, what: 'Storybooks. Coming soon.', pin: 'library' },
-  { id: 'post', name: 'Post Office', ru: 'По́чта', open: false, what: 'Postcards and forms. Coming soon.', pin: 'post' },
-  { id: 'station', name: 'Train Station', ru: 'Вокза́л', open: false, what: 'Listening and travel. Coming soon.', pin: 'station' },
-  { id: 'beacon', name: 'Hilltop Beacon', ru: 'Мая́к', open: false, what: 'The mock exam. Coming soon.', pin: 'beacon' },
+  { id: 'museum', name: 'Museum of Old Script', ru: 'Музе́й', open: true, what: 'Letters and reading.', pin: 'museum' },
+  { id: 'market', name: 'Market Street', ru: 'Ры́нок', open: true, what: 'Shops and talking to owners.', pin: 'market' },
+  { id: 'library', name: 'Library', ru: 'Библиоте́ка', open: true, what: 'Storybooks.', pin: 'library' },
+  { id: 'post', name: 'Post Office', ru: 'По́чта', open: true, what: 'Postcards and forms.', pin: 'post' },
+  { id: 'station', name: 'Train Station', ru: 'Вокза́л', open: true, what: 'Listening and travel.', pin: 'station' },
+  { id: 'beacon', name: 'Hilltop Beacon', ru: 'Мая́к', open: true, what: 'The mock exam.', pin: 'beacon' },
 ];
 
 type Pins = Record<string, { x: number; y: number }>;
@@ -59,7 +59,7 @@ export function MapScreen({ atlas }: { atlas: Atlas }) {
   const [pins, setPins] = useState<Pins | null>(pinCache);
   useEffect(() => { void loadPins().then(setPins); }, []);
   const today = todayPlaces();
-  const here: PlaceId = mapFrom === 'levels' ? 'school' : useWorld.getState().map === 'room' ? 'farmhouse' : 'farm';
+  const here: PlaceId = mapFrom === 'levels' ? 'school' : mapFrom === 'place' ? useGame.getState().destination ?? 'farm' : useWorld.getState().map === 'room' ? 'farmhouse' : 'farm';
 
   return (
     <Stage

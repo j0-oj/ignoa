@@ -229,7 +229,7 @@ img.ico { image-rendering: pixelated; vertical-align: middle; }
 .mm-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 4px; vertical-align: -1px; box-shadow: 0 0 0 1px var(--ink); }
 
 /* ---------- world map, travel card */
-.map-title { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 12px; padding: 4px 12px; font-weight: 800; font-size: 14px; }
+.map-title { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 34px; padding: 4px 12px; font-weight: 800; font-size: 14px; pointer-events: none; }
 .map-back { position: absolute; right: 16px; top: 12px; font-size: 15px; }
 .pin-hit { position: absolute; width: 60px; height: 56px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; }
 .pin-label { font-size: 11px; font-weight: 800; padding: 1px 5px; white-space: nowrap; opacity: 0; transform: translateY(4px); transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out); pointer-events: none; }
@@ -267,3 +267,16 @@ img.ico { image-rendering: pixelated; vertical-align: middle; }
   .travel-card { animation: none; }
   .pin-label { transition: none; }
 }
+
+/* ---------- village locations (baseline) */
+.loc-title { position: absolute; left: 64px; top: 12px; padding: 4px 12px; font-weight: 800; font-size: 15px; }
+.loc-people { position: absolute; left: 64px; right: 120px; top: 52px; display: flex; flex-wrap: wrap; gap: 6px; }
+.loc-talk { position: absolute; left: 16px; right: 16px; bottom: 14px; min-height: 108px; padding: 12px 14px; display: grid; grid-template-columns: auto 1fr 1.1fr; gap: 14px; align-items: center; }
+.loc-portrait img { width: 84px; height: 84px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--ink); background: #e9dcc0; }
+.loc-name { font-weight: 900; font-size: 15px; }
+.loc-ru { font: inherit; font-size: 24px; font-weight: 900; color: var(--ink); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: left; text-decoration: underline dotted 2px; text-underline-offset: 5px; }
+.loc-en { font-size: 13px; color: #7a6676; transition: opacity 150ms ease-out; }
+.loc-en.on { color: var(--ink); font-weight: 700; }
+.loc-next { font-size: 13px; line-height: 1.35; background: #fbf4e4; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; }
+.loc-next em { font-style: normal; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--berry); }
+.loc-home { position: absolute; right: 16px; top: 58px; font-size: 15px; }

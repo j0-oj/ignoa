@@ -3,7 +3,7 @@ import { addItems, clearLesson, learnWords, type BattleState, type DropId, type 
 import content from '@ignoa/content/build/lessons.json';
 import { useWorld } from '../world/store';
 
-export type Screen = 'world' | 'map' | 'travel' | 'levels' | 'school' | 'ready' | 'cave' | 'battle' | 'won' | 'lost';
+export type Screen = 'world' | 'map' | 'travel' | 'levels' | 'place' | 'school' | 'ready' | 'cave' | 'battle' | 'won' | 'lost';
 /** Screens inside a lesson: no save point, and the menu offers "Leave". */
 export const IN_LESSON: Screen[] = ['school', 'ready', 'cave', 'battle', 'won', 'lost'];
 export type PlaceId = 'farmhouse' | 'farm' | 'school' | 'museum' | 'market' | 'library' | 'post' | 'station' | 'beacon' | 'cave';
@@ -157,6 +157,7 @@ export const useGame = create<GameState>((set, get) => ({
     const d = get().destination;
     get().go(() => {
       if (d === 'school') set({ screen: 'levels' });
+      else if (d && ['museum', 'market', 'library', 'post', 'station', 'beacon'].includes(d)) set({ screen: 'place' });
       else if (d === 'farmhouse' || d === 'farm') {
         set({ screen: 'world' });
         useWorld.getState().goTo(d === 'farmhouse' ? 'room' : 'farm', d === 'farm' ? { x: 26, y: 7 } : undefined);
