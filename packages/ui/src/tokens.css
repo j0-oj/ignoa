@@ -1,0 +1,31 @@
+/* Ignoa pixel UI tokens. No pure black or white: outlines are a dark plum. */
+@font-face {
+  font-family: "Allo";
+  src: url("https://cdn.jsdelivr.net/npm/allo-font@1.2.5/fonts/webfonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root {
+  --ink: #2b1d2a;
+  --paper: #f4ead5;
+  --paper-2: #e3cfa8;
+  --wood: #9a6844;
+  --wood-dark: #6e4529;
+  --leaf: #6a9a4a;
+  --leaf-dark: #4a7337;
+  --berry: #c84b4b;
+  --berry-dark: #9a3437;
+  --gold: #f0c85a;
+  --gold-dark: #c99a3a;
+  --plum: #54468a;
+  --cave-0: #1f1830;
+  --cave-2: #352a4e;
+  --crystal: #8fe0ea;
+  --cmd-cast: #d8707a;
+  --cmd-bag: #d99a3e;
+  --cmd-hint: #6fa45a;
+  --cmd-run: #4f78b0;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --px: 4px; /* one art pixel at 4× */
+  --font: "Allo", system-ui, sans-serif;
+}

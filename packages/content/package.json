@@ -1,0 +1,18 @@
+{
+  "name": "@ignoa/content",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./build/*": "./build/*"
+  },
+  "scripts": {
+    "check": "tsx scripts/check.ts",
+    "build": "tsx scripts/build.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": { "@ignoa/engine": "workspace:*", "yaml": "^2.6.1", "zod": "^3.23.8" },
+  "devDependencies": { "tsx": "^4.19.2", "typescript": "~5.6.3", "vitest": "^2.1.8", "@types/node": "^22.10.0" }
+}

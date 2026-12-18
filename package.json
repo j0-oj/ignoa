@@ -1,0 +1,13 @@
+{
+  "name": "ignoa",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "content:check": "pnpm --filter @ignoa/content check",
+    "content:build": "pnpm --filter @ignoa/content build",
+    "dev": "pnpm --filter @ignoa/web dev"
+  }
+}

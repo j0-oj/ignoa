@@ -1,0 +1,75 @@
+# Lesson 3 · Мой · моя́ · моё
+# Every Russian word with 2+ syllables needs a stress mark (´) or ё — `pnpm content:check` enforces it.
+id: L03
+unit: U01
+floor: 3
+title: Мой · моя́ · моё
+titleEn: Saying “my”
+
+rule:
+  id: poss-my
+  en: my
+  forms: { m: мой, f: моя́, n: моё }
+  pronouns: { m: он, f: она́, n: оно́ }
+  endings: { m: a consonant, f: "-а / -я", n: "-о / -е" }
+
+items:
+  # taught in the Schoolhouse
+  - { id: dom, ru: дом, en: house, gender: m, set: taught }
+  - { id: telefon, ru: телефо́н, en: phone, gender: m, set: taught }
+  - { id: mama, ru: ма́ма, en: mum, gender: f, set: taught }
+  - { id: kniga, ru: кни́га, en: book, gender: f, set: taught }
+  - { id: okno, ru: окно́, en: window, gender: n, set: taught }
+  - { id: yabloko, ru: я́блоко, en: apple, gender: n, set: taught }
+  # new words that follow the rule
+  - { id: chai, ru: чай, en: tea, gender: m, set: new }
+  - { id: stol, ru: стол, en: table, gender: m, set: new }
+  - { id: brat, ru: брат, en: brother, gender: m, set: new }
+  - { id: sestra, ru: сестра́, en: sister, gender: f, set: new }
+  - { id: komnata, ru: ко́мната, en: room, gender: f, set: new }
+  - { id: familiya, ru: фами́лия, en: surname, gender: f, set: new }
+  - { id: more, ru: мо́ре, en: sea, gender: n, set: new }
+  - { id: slovo, ru: сло́во, en: word, gender: n, set: new }
+  - { id: pismo, ru: письмо́, en: letter, gender: n, set: new }
+  # traps: spelling says one thing, meaning says another
+  - { id: papa, ru: па́па, en: dad, gender: m, set: trap, note: "Trap! па́па ends in -а, but a dad is a man. Meaning beats spelling → мой па́па." }
+  - { id: dedushka, ru: де́душка, en: grandpa, gender: m, set: trap, note: "Same trap as па́па: де́душка ends in -а, but a grandpa is a man → мой де́душка." }
+  - { id: dyadya, ru: дя́дя, en: uncle, gender: m, set: trap, note: "дя́дя ends in -я, but an uncle is a man → мой дя́дя." }
+
+sentences:
+  - { id: eto, ru: "Э́то {form} {noun}.", en: "This is my {noun}." }
+
+teach:
+  - phase: warmup
+    say: "Приве́т! Quick warm-up from Lesson 2. How do you say “house”?"
+    ask: { en: house, options: [дом, окно́, ма́ма], answer: 0 }
+    note: "Молоде́ц! дом. Notice it ends in a consonant: м."
+  - phase: warmup
+    say: "And “window”?"
+    ask: { en: window, options: [кни́га, окно́, чай], answer: 1 }
+    note: "окно́. It ends in -о. Hold on to that."
+  - phase: notice
+    say: "Six things I own. “My” has three shapes. Look at the LAST letter of each noun. Which “my” goes with nouns ending in -а?"
+    groups: { мой: [дом, телефо́н], моя́: [ма́ма, кни́га], моё: [окно́, я́блоко] }
+    options: [мой, моя́, моё]
+    answer: 1
+    note: "Exactly. ма́ма and кни́га end in -а, so they take моя́. You found the pattern yourself."
+  - phase: explain
+    pages:
+      - { board: rule, say: "Every Russian noun is a “he”, a “she” or an “it”. English and Malay don’t do this, so here is the shortcut: look at the last letter." }
+      - { board: worked, item: pismo, say: "Worked example. письмо́ means “letter”. Last letter: -о. -о means оно́, “it”. So “my letter” is моё письмо́." }
+      - { board: trap, item: papa, say: "One trap. па́па ends in -а, but a dad is a man. Meaning beats spelling: мой па́па." }
+  - { phase: guided, item: sestra, hint: 2 }
+  - { phase: guided, item: more, hint: 1 }
+  - { phase: solo, item: chai }
+  - { phase: solo, item: komnata }
+  - phase: check
+    build: { en: my apple, tiles: [моя́, я́блоко, моё, мой], answer: [2, 1] }
+
+battle:
+  monsters:
+    - { id: slime, tiers: [easy] }
+    - { id: wolf, tiers: [medium, medium, medium] }
+    - { id: goblin, tiers: [hard, hard, hard] }
+    - { id: bear, boss: true, tiers: [easy, medium, medium, hard, hard] }
+  spiralFrom: [L02]

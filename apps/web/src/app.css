@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--cave-0); color: var(--paper); font-family: var(--font); }
+.shell { max-width: 720px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0; font-size: 32px; color: var(--gold); }
+.stats { font-weight: 700; }
+.panel {
+  background: var(--paper); color: var(--ink); padding: 16px 18px; margin: 16px 0;
+  box-shadow: 0 calc(-1 * var(--px)) 0 var(--ink), 0 var(--px) 0 var(--ink), calc(-1 * var(--px)) 0 0 var(--ink), var(--px) 0 0 var(--ink);
+}
+.gloss { color: var(--plum); font-weight: 700; margin: 4px 0; }
+.prompt { font-size: 30px; font-weight: 800; margin: 6px 0 12px; }
+.grid, .cmds { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn {
+  font: inherit; font-weight: 800; font-size: 18px; border: 0; cursor: pointer; padding: 8px 14px;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink), inset 0 -4px 0 var(--paper-2);
+  transition: transform 120ms var(--ease-out);
+}
+.btn:active { transform: translateY(2px); }
+.btn:disabled { opacity: 0.4; cursor: default; }
+.btn.gold { background: var(--gold); }
+.btn.hint { background: var(--cmd-hint); color: var(--paper); }
+.btn.bag { background: var(--cmd-bag); color: var(--paper); }
+.btn.run { background: var(--cmd-run); color: var(--paper); }
+.log { padding-left: 20px; line-height: 1.5; color: var(--paper-2); }

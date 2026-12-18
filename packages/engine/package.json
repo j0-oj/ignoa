@@ -1,0 +1,13 @@
+{
+  "name": "@ignoa/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": { "ts-fsrs": "^4.5.0" },
+  "devDependencies": { "typescript": "~5.6.3", "vitest": "^2.1.8" }
+}
