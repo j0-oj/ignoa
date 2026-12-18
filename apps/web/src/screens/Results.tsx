@@ -7,7 +7,7 @@ import { Icon } from '../ui/bits';
 import { DROP_NAME, DROP_SPRITE } from './Battle';
 
 export function Results({ atlas }: { atlas: Atlas }) {
-  const { screen, drops, lastReward, wasReplay, bonusCoins, lesson, restartLesson, enterCave, say, toast } = useGame();
+  const { screen, drops, lastReward, wasReplay, bonusCoins, lesson, restartLesson, enterCave, backToFarm, toast } = useGame();
   const layers = useMemo(() => buildCave(CAVE.worldWidth, (CAVE.monsterX[1] ?? 230) + 44, CAVE.exitX), []);
   const loot = drops.reduce<Record<string, number>>((m, d) => ({ ...m, [d]: (m[d] ?? 0) + 1 }), {});
 
@@ -30,7 +30,7 @@ export function Results({ atlas }: { atlas: Atlas }) {
             </div>
             <div className="rowb">
               <button className="btn" onClick={enterCave}>↺ Replay floor (15)</button>
-              <button className="btn gold" onClick={() => say('The village map comes in a later step.')}>Village map ▶</button>
+              <button className="btn gold" onClick={backToFarm}>Back to the farm ▶</button>
             </div>
           </div>
         ) : (

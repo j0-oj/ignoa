@@ -7,10 +7,14 @@ Learn in the Schoolhouse, practise by casting words against monsters in the Cave
 
 | Folder | What it is |
 |---|---|
-| `apps/web` | The phone app (React + Vite, landscape). Schoolhouse lesson → Cave → turn-based battle, drawn on a 210×98 canvas at 4× with HTML UI on top. |
-| `packages/engine` | Pure TypeScript game + learning logic: question templates, battle rules, FSRS review scheduling. No UI. |
+| `apps/web` | The phone app (React + Vite, landscape). Opens in My Room → My Farm (decorate, water by review, ship, notice board, sleep) → gate → Schoolhouse lesson → Cave → turn-based battle. Pixel art on a 210×98 canvas at 4× with HTML UI on top. Saves on the device (IndexedDB). |
+| `packages/engine` | Pure TypeScript game + learning logic: question templates, battle rules, FSRS review scheduling, and `world/` (maps, furniture catalogue, placement rules, pathfinding, crops, the day cycle, quests). No UI. |
 | `packages/content` | Lessons written as YAML, validated with Zod (stress marks, gender rules, traps), built to JSON. |
 | `packages/ui` | Design tokens for the pixel UI. |
+
+## Docs
+
+- [My Room, My Farm and the notice board: system & design architecture](docs/architecture/farm-and-home.md)
 
 ## Commands
 

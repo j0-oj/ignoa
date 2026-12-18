@@ -1,8 +1,9 @@
 import { create } from 'zustand';
-import { lessonReward, type BattleState, type DropId, type Lesson, type Player } from '@ignoa/engine';
+import { learnWords, lessonReward, type BattleState, type DropId, type Lesson, type Player } from '@ignoa/engine';
 import content from '@ignoa/content/build/lessons.json';
+import { useWorld } from '../world/store';
 
-export type Screen = 'school' | 'ready' | 'cave' | 'battle' | 'won' | 'lost';
+export type Screen = 'world' | 'school' | 'ready' | 'cave' | 'battle' | 'won' | 'lost';
 
 export const CAVE = {
   /** World x of each monster on this floor, in art pixels. */
@@ -66,6 +67,10 @@ interface GameState {
   nextTeachStep(): void;
   skipToReady(): void;
   restartLesson(): void;
+  /** Leave the farm through the gate: for now the village is the Schoolhouse. */
+  fromFarm(): void;
+  /** Back home through the farm gate. */
+  backToFarm(): void;
   enterCave(): void;
   reviewInClass(): void;
   backToCave(): void;
@@ -78,7 +83,7 @@ interface GameState {
 
 export const useGame = create<GameState>((set, get) => ({
   lesson,
-  screen: 'school',
+  screen: 'world',
   teachStep: 0,
   reviewing: false,
   player: freshPlayer(),
@@ -118,6 +123,16 @@ export const useGame = create<GameState>((set, get) => ({
 
   restartLesson() {
     get().go(() => set({ screen: 'school', teachStep: 0, reviewing: false, player: freshPlayer(), cave: freshCave(), drops: [], bonusCoins: 0, battleIndex: null }));
+  },
+
+  fromFarm() {
+    get().go(() => set({ screen: 'school', teachStep: 0, reviewing: false, player: freshPlayer(), cave: freshCave(), drops: [], bonusCoins: 0, battleIndex: null }));
+  },
+  backToFarm() {
+    get().go(() => {
+      set({ screen: 'world' });
+      useWorld.getState().goTo('farm', { x: 26, y: 7 });
+    });
   },
 
   enterCave() {
@@ -186,6 +201,12 @@ export const useGame = create<GameState>((set, get) => ({
     const bonus = bonusCoins + result.bonusCoins;
     if (result.boss) {
       const reward = lessonReward(clears, bonus);
+      const ws = useWorld.getState();
+      if (ws.world) {
+        // Every word of a cleared lesson goes into the word book (watering reviews only these).
+        const learned = learnWords(ws.world, get().lesson.items.filter((i) => i.set !== 'trap').map((i) => i.id));
+        ws.set({ ...learned, lessonCleared: true, coins: learned.coins + reward });
+      }
       get().go(() => set({ screen: 'won', battleIndex: null, player, drops: loot, bonusCoins: bonus, lastReward: reward, wasReplay: clears > 0, clears: clears + 1, cave: { ...cave, monsters, encounter: null } }));
     } else {
       get().go(() => set({ screen: 'cave', battleIndex: null, player, drops: loot, bonusCoins: bonus, cave: { ...cave, monsters, encounter: null } }));

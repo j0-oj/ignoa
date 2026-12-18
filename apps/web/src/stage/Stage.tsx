@@ -18,11 +18,18 @@ export function Stage({ draw, children }: { draw: DrawFn; children?: ReactNode }
     let raf = 0;
     const start = performance.now();
     let last = start;
+    let failed = false;
     const frame = (now: number) => {
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       ctx.clearRect(0, 0, STAGE.artWidth, STAGE.artHeight);
-      drawRef.current(ctx, (now - start) / 1000, dt);
+      try {
+        // rAF timestamps can be a hair earlier than `start`: never hand a negative clock to animations.
+        drawRef.current(ctx, Math.max(0, (now - start) / 1000), Math.max(0, dt));
+      } catch (e) {
+        if (!failed) console.error('Draw error (the loop keeps running):', e);
+        failed = true;
+      }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);

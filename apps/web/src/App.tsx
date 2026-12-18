@@ -5,6 +5,9 @@ import { School, SCHOOL_SPRITES } from './screens/School';
 import { Cave, CAVE_SPRITES } from './screens/Cave';
 import { Battle, BATTLE_SPRITES } from './screens/Battle';
 import { Results } from './screens/Results';
+import { TopDown } from './world/TopDown';
+import { WORLD_SPRITES } from './world/render';
+import { useWorld } from './world/store';
 
 /** Scale the 840×392 landscape frame to fit the screen, keeping whole-pixel sharpness where possible. */
 function useFit() {
@@ -23,9 +26,12 @@ export function App() {
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { screen, wiping, battleIndex } = useGame();
+  const world = useWorld((s) => s.world);
+  const mapId = useWorld((s) => s.map);
 
   useEffect(() => {
-    loadAtlas([...SCHOOL_SPRITES, ...CAVE_SPRITES, ...BATTLE_SPRITES])
+    void useWorld.getState().boot();
+    loadAtlas([...SCHOOL_SPRITES, ...CAVE_SPRITES, ...BATTLE_SPRITES, ...WORLD_SPRITES])
       .then((a) => {
         if (a.placeholders.length) console.info('Using placeholder art for:', a.placeholders.join(', '));
         setAtlas(a);
@@ -36,8 +42,10 @@ export function App() {
   return (
     <div className="viewport">
       <div className="frame" style={{ transform: `scale(${scale})` }}>
-        {!atlas ? (
+        {!atlas || !world ? (
           <div className="loading">{error ?? 'Lighting the lantern…'}</div>
+        ) : screen === 'world' ? (
+          <TopDown key={mapId} atlas={atlas} mapId={mapId} />
         ) : screen === 'school' || screen === 'ready' ? (
           <School atlas={atlas} />
         ) : screen === 'cave' ? (
