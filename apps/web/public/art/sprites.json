@@ -1,0 +1,2378 @@
+{
+ "source": "Romashka — World, Locations & Wolf Woods Battle Update (Direction B — Neon)",
+ "battleLayout": {
+  "canvas": {
+   "width": 210,
+   "height": 98
+  },
+  "enemyPlatformCenter": {
+   "x": 152,
+   "y": 40
+  },
+  "enemyFeetAnchor": {
+   "x": 152,
+   "y": 40
+  },
+  "playerPlatformCenter": {
+   "x": 44,
+   "y": 73
+  },
+  "playerBackTopLeft": {
+   "x": 24,
+   "y": 37
+  },
+  "ogonekAnchor": {
+   "x": 64,
+   "y": 43
+  },
+  "enemyHpPlate": {
+   "x": 4,
+   "y": 4,
+   "width": 84,
+   "height": 19
+  },
+  "playerHpPlate": {
+   "x": 118,
+   "y": 51,
+   "width": 88,
+   "height": 19
+  },
+  "messageBox": {
+   "x": 3,
+   "y": 73,
+   "width": 110,
+   "height": 23
+  },
+  "commandGrid": {
+   "x": 116,
+   "y": 73,
+   "width": 91,
+   "height": 23,
+   "cols": 2,
+   "rows": 2,
+   "btnW": 44,
+   "btnH": 11,
+   "gapX": 3,
+   "gapY": 1
+  }
+ },
+ "sprites": {
+  "loc_farmhouse": {
+   "file": "icons/loc_farmhouse.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_farm": {
+   "file": "icons/loc_farm.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_notice": {
+   "file": "icons/loc_notice.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_school": {
+   "file": "icons/loc_school.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_woods": {
+   "file": "icons/loc_woods.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_museum": {
+   "file": "icons/loc_museum.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_market": {
+   "file": "icons/loc_market.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_library": {
+   "file": "icons/loc_library.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_post": {
+   "file": "icons/loc_post.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_station": {
+   "file": "icons/loc_station.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_shrine": {
+   "file": "icons/loc_shrine.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "loc_map": {
+   "file": "icons/loc_map.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "farmer_standin_24": {
+   "file": "farmer/farmer_standin_24.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 22
+  },
+  "farmer_standin": {
+   "file": "farmer/farmer_standin.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "farmer_wake": {
+   "file": "farmer/farmer_wake.png",
+   "w": 18,
+   "h": 18,
+   "ax": 9,
+   "ay": 15
+  },
+  "npc_irina_idle_0": {
+   "file": "npcs/npc_irina_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_irina_idle_1": {
+   "file": "npcs/npc_irina_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_historian_idle_0": {
+   "file": "npcs/npc_historian_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_historian_idle_1": {
+   "file": "npcs/npc_historian_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_postmaster_idle_0": {
+   "file": "npcs/npc_postmaster_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_postmaster_idle_1": {
+   "file": "npcs/npc_postmaster_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_tailor_idle_0": {
+   "file": "npcs/npc_shop_tailor_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_tailor_idle_1": {
+   "file": "npcs/npc_shop_tailor_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_furniture_idle_0": {
+   "file": "npcs/npc_shop_furniture_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_furniture_idle_1": {
+   "file": "npcs/npc_shop_furniture_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_seeds_idle_0": {
+   "file": "npcs/npc_shop_seeds_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_seeds_idle_1": {
+   "file": "npcs/npc_shop_seeds_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_trader_idle_0": {
+   "file": "npcs/npc_shop_trader_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_trader_idle_1": {
+   "file": "npcs/npc_shop_trader_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_bakery_idle_0": {
+   "file": "npcs/npc_shop_bakery_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_bakery_idle_1": {
+   "file": "npcs/npc_shop_bakery_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_pharmacy_idle_0": {
+   "file": "npcs/npc_shop_pharmacy_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_shop_pharmacy_idle_1": {
+   "file": "npcs/npc_shop_pharmacy_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "portrait_irina_neutral": {
+   "file": "portraits/portrait_irina_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_irina_happy": {
+   "file": "portraits/portrait_irina_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_historian_neutral": {
+   "file": "portraits/portrait_historian_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_historian_happy": {
+   "file": "portraits/portrait_historian_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_postmaster_neutral": {
+   "file": "portraits/portrait_postmaster_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_postmaster_happy": {
+   "file": "portraits/portrait_postmaster_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_tailor_neutral": {
+   "file": "portraits/portrait_shop_tailor_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_tailor_happy": {
+   "file": "portraits/portrait_shop_tailor_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_furniture_neutral": {
+   "file": "portraits/portrait_shop_furniture_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_furniture_happy": {
+   "file": "portraits/portrait_shop_furniture_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_seeds_neutral": {
+   "file": "portraits/portrait_shop_seeds_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_seeds_happy": {
+   "file": "portraits/portrait_shop_seeds_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_trader_neutral": {
+   "file": "portraits/portrait_shop_trader_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_trader_happy": {
+   "file": "portraits/portrait_shop_trader_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_bakery_neutral": {
+   "file": "portraits/portrait_shop_bakery_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_bakery_happy": {
+   "file": "portraits/portrait_shop_bakery_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_pharmacy_neutral": {
+   "file": "portraits/portrait_shop_pharmacy_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_shop_pharmacy_happy": {
+   "file": "portraits/portrait_shop_pharmacy_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "prop_bed": {
+   "file": "props/prop_bed.png",
+   "w": 44,
+   "h": 30,
+   "ax": 22,
+   "ay": 28
+  },
+  "prop_bed_decorated": {
+   "file": "props/prop_bed_decorated.png",
+   "w": 44,
+   "h": 30,
+   "ax": 22,
+   "ay": 28
+  },
+  "prop_wardrobe": {
+   "file": "props/prop_wardrobe.png",
+   "w": 28,
+   "h": 38,
+   "ax": 14,
+   "ay": 37
+  },
+  "prop_mirror": {
+   "file": "props/prop_mirror.png",
+   "w": 18,
+   "h": 34,
+   "ax": 9,
+   "ay": 33
+  },
+  "prop_window_farmhouse": {
+   "file": "props/prop_window_farmhouse.png",
+   "w": 32,
+   "h": 28,
+   "ax": 16,
+   "ay": 26
+  },
+  "prop_rug": {
+   "file": "props/prop_rug.png",
+   "w": 56,
+   "h": 18,
+   "ax": 28,
+   "ay": 9
+  },
+  "prop_slot_floor": {
+   "file": "props/prop_slot_floor.png",
+   "w": 28,
+   "h": 12,
+   "ax": 14,
+   "ay": 6
+  },
+  "prop_slot_wall": {
+   "file": "props/prop_slot_wall.png",
+   "w": 18,
+   "h": 16,
+   "ax": 9,
+   "ay": 8
+  },
+  "prop_shelf_deco": {
+   "file": "props/prop_shelf_deco.png",
+   "w": 34,
+   "h": 18,
+   "ax": 17,
+   "ay": 16
+  },
+  "prop_lamp_table": {
+   "file": "props/prop_lamp_table.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "prop_potted_plant": {
+   "file": "props/prop_potted_plant.png",
+   "w": 16,
+   "h": 22,
+   "ax": 8,
+   "ay": 21
+  },
+  "prop_wall_picture": {
+   "file": "props/prop_wall_picture.png",
+   "w": 18,
+   "h": 16,
+   "ax": 9,
+   "ay": 8
+  },
+  "prop_wall_picture_2": {
+   "file": "props/prop_wall_picture_2.png",
+   "w": 16,
+   "h": 14,
+   "ax": 8,
+   "ay": 7
+  },
+  "prop_hanging_plant": {
+   "file": "props/prop_hanging_plant.png",
+   "w": 18,
+   "h": 22,
+   "ax": 9,
+   "ay": 2
+  },
+  "prop_tea_table": {
+   "file": "props/prop_tea_table.png",
+   "w": 28,
+   "h": 24,
+   "ax": 14,
+   "ay": 22
+  },
+  "prop_radio": {
+   "file": "props/prop_radio.png",
+   "w": 16,
+   "h": 12,
+   "ax": 8,
+   "ay": 11
+  },
+  "prop_chalkboard_blank": {
+   "file": "props/prop_chalkboard_blank.png",
+   "w": 96,
+   "h": 44,
+   "ax": 48,
+   "ay": 42
+  },
+  "prop_desk": {
+   "file": "props/prop_desk.png",
+   "w": 28,
+   "h": 20,
+   "ax": 14,
+   "ay": 19
+  },
+  "prop_bookshelf_school": {
+   "file": "props/prop_bookshelf_school.png",
+   "w": 26,
+   "h": 42,
+   "ax": 13,
+   "ay": 41
+  },
+  "prop_clock": {
+   "file": "props/prop_clock.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "prop_window_school": {
+   "file": "props/prop_window_school.png",
+   "w": 32,
+   "h": 28,
+   "ax": 16,
+   "ay": 26
+  },
+  "prop_museum_wing_tile": {
+   "file": "props/prop_museum_wing_tile.png",
+   "w": 70,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "prop_museum_arch": {
+   "file": "props/prop_museum_arch.png",
+   "w": 44,
+   "h": 48,
+   "ax": 22,
+   "ay": 47
+  },
+  "prop_banner_cyrillic": {
+   "file": "props/prop_banner_cyrillic.png",
+   "w": 22,
+   "h": 30,
+   "ax": 11,
+   "ay": 2
+  },
+  "prop_banner_hiragana": {
+   "file": "props/prop_banner_hiragana.png",
+   "w": 22,
+   "h": 30,
+   "ax": 11,
+   "ay": 2
+  },
+  "prop_banner_katakana": {
+   "file": "props/prop_banner_katakana.png",
+   "w": 22,
+   "h": 30,
+   "ax": 11,
+   "ay": 2
+  },
+  "prop_banner_kanji": {
+   "file": "props/prop_banner_kanji.png",
+   "w": 22,
+   "h": 30,
+   "ax": 11,
+   "ay": 2
+  },
+  "prop_display_case": {
+   "file": "props/prop_display_case.png",
+   "w": 34,
+   "h": 40,
+   "ax": 17,
+   "ay": 38
+  },
+  "prop_study_desk": {
+   "file": "props/prop_study_desk.png",
+   "w": 44,
+   "h": 26,
+   "ax": 22,
+   "ay": 25
+  },
+  "prop_tablet_cracked": {
+   "file": "props/prop_tablet_cracked.png",
+   "w": 28,
+   "h": 34,
+   "ax": 14,
+   "ay": 32
+  },
+  "prop_tablet_half": {
+   "file": "props/prop_tablet_half.png",
+   "w": 28,
+   "h": 34,
+   "ax": 14,
+   "ay": 32
+  },
+  "prop_tablet_restored": {
+   "file": "props/prop_tablet_restored.png",
+   "w": 28,
+   "h": 34,
+   "ax": 14,
+   "ay": 32
+  },
+  "prop_armchair": {
+   "file": "props/prop_armchair.png",
+   "w": 30,
+   "h": 30,
+   "ax": 15,
+   "ay": 29
+  },
+  "prop_reading_lamp": {
+   "file": "props/prop_reading_lamp.png",
+   "w": 18,
+   "h": 42,
+   "ax": 9,
+   "ay": 41
+  },
+  "prop_window_seat": {
+   "file": "props/prop_window_seat.png",
+   "w": 56,
+   "h": 46,
+   "ax": 28,
+   "ay": 44
+  },
+  "prop_bookshelf_library": {
+   "file": "props/prop_bookshelf_library.png",
+   "w": 38,
+   "h": 58,
+   "ax": 19,
+   "ay": 57
+  },
+  "prop_lectern_repka": {
+   "file": "props/prop_lectern_repka.png",
+   "w": 28,
+   "h": 30,
+   "ax": 14,
+   "ay": 29
+  },
+  "prop_storybook_repka": {
+   "file": "props/prop_storybook_repka.png",
+   "w": 124,
+   "h": 74,
+   "ax": 62,
+   "ay": 37
+  },
+  "prop_sign_tailor": {
+   "file": "props/prop_sign_tailor.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_tailor": {
+   "file": "props/prop_shop_tailor.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_sign_furniture": {
+   "file": "props/prop_sign_furniture.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_furniture": {
+   "file": "props/prop_shop_furniture.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_sign_seeds": {
+   "file": "props/prop_sign_seeds.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_seeds": {
+   "file": "props/prop_shop_seeds.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_sign_trader": {
+   "file": "props/prop_sign_trader.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_trader": {
+   "file": "props/prop_shop_trader.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_sign_bakery": {
+   "file": "props/prop_sign_bakery.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_bakery": {
+   "file": "props/prop_shop_bakery.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_sign_pharmacy": {
+   "file": "props/prop_sign_pharmacy.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 7
+  },
+  "prop_shop_pharmacy": {
+   "file": "props/prop_shop_pharmacy.png",
+   "w": 96,
+   "h": 36,
+   "ax": 48,
+   "ay": 34
+  },
+  "prop_mailslot_wall": {
+   "file": "props/prop_mailslot_wall.png",
+   "w": 76,
+   "h": 40,
+   "ax": 38,
+   "ay": 38
+  },
+  "prop_post_counter": {
+   "file": "props/prop_post_counter.png",
+   "w": 92,
+   "h": 24,
+   "ax": 46,
+   "ay": 22
+  },
+  "prop_parcels": {
+   "file": "props/prop_parcels.png",
+   "w": 28,
+   "h": 22,
+   "ax": 14,
+   "ay": 20
+  },
+  "prop_stamp_inkpad": {
+   "file": "props/prop_stamp_inkpad.png",
+   "w": 22,
+   "h": 16,
+   "ax": 11,
+   "ay": 14
+  },
+  "prop_postcard": {
+   "file": "props/prop_postcard.png",
+   "w": 76,
+   "h": 50,
+   "ax": 38,
+   "ay": 25
+  },
+  "prop_post_form": {
+   "file": "props/prop_post_form.png",
+   "w": 64,
+   "h": 54,
+   "ax": 32,
+   "ay": 27
+  },
+  "prop_notice_board_world": {
+   "file": "props/prop_notice_board_world.png",
+   "w": 32,
+   "h": 32,
+   "ax": 16,
+   "ay": 30
+  },
+  "prop_travel_cart": {
+   "file": "props/prop_travel_cart.png",
+   "w": 52,
+   "h": 24,
+   "ax": 26,
+   "ay": 22
+  },
+  "tile_grass": {
+   "file": "props/tile_grass.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_grass_flowers": {
+   "file": "props/tile_grass_flowers.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_path": {
+   "file": "props/tile_path.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_soil_dry": {
+   "file": "props/tile_soil_dry.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_soil_wet": {
+   "file": "props/tile_soil_wet.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_fence_h": {
+   "file": "props/tile_fence_h.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_fence_v": {
+   "file": "props/tile_fence_v.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "tile_fence_post": {
+   "file": "props/tile_fence_post.png",
+   "w": 16,
+   "h": 16,
+   "ax": 0,
+   "ay": 0
+  },
+  "prop_watering_can": {
+   "file": "props/prop_watering_can.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "farmer_water_down": {
+   "file": "props/farmer_water_down.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "farmer_water_left": {
+   "file": "props/farmer_water_left.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "farmer_water_right": {
+   "file": "props/farmer_water_right.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "farmer_water_up": {
+   "file": "props/farmer_water_up.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "farmer_milking": {
+   "file": "props/farmer_milking.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "prop_shipping_bin_closed": {
+   "file": "props/prop_shipping_bin_closed.png",
+   "w": 18,
+   "h": 16,
+   "ax": 12,
+   "ay": 20
+  },
+  "prop_shipping_bin_open": {
+   "file": "props/prop_shipping_bin_open.png",
+   "w": 18,
+   "h": 16,
+   "ax": 12,
+   "ay": 20
+  },
+  "prop_coop": {
+   "file": "props/prop_coop.png",
+   "w": 30,
+   "h": 24,
+   "ax": 21,
+   "ay": 35
+  },
+  "prop_nest_eggs": {
+   "file": "props/prop_nest_eggs.png",
+   "w": 12,
+   "h": 10,
+   "ax": 7,
+   "ay": 11
+  },
+  "prop_barn": {
+   "file": "props/prop_barn.png",
+   "w": 38,
+   "h": 30,
+   "ax": 27,
+   "ay": 40
+  },
+  "prop_well": {
+   "file": "props/prop_well.png",
+   "w": 18,
+   "h": 22,
+   "ax": 12,
+   "ay": 26
+  },
+  "prop_farm_gate": {
+   "file": "props/prop_farm_gate.png",
+   "w": 22,
+   "h": 18,
+   "ax": 18,
+   "ay": 23
+  },
+  "npc_chicken_idle_0": {
+   "file": "props/npc_chicken_idle_0.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 13
+  },
+  "npc_chicken_idle_1": {
+   "file": "props/npc_chicken_idle_1.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 13
+  },
+  "npc_chicken_peck": {
+   "file": "props/npc_chicken_peck.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 13
+  },
+  "npc_chicken_brown_idle_0": {
+   "file": "props/npc_chicken_brown_idle_0.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 13
+  },
+  "npc_chicken_brown_idle_1": {
+   "file": "props/npc_chicken_brown_idle_1.png",
+   "w": 14,
+   "h": 14,
+   "ax": 7,
+   "ay": 13
+  },
+  "npc_cow_idle_0": {
+   "file": "props/npc_cow_idle_0.png",
+   "w": 24,
+   "h": 18,
+   "ax": 12,
+   "ay": 17
+  },
+  "npc_cow_idle_1": {
+   "file": "props/npc_cow_idle_1.png",
+   "w": 24,
+   "h": 18,
+   "ax": 12,
+   "ay": 17
+  },
+  "crop_carrot_0": {
+   "file": "props/crop_carrot_0.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_carrot_1": {
+   "file": "props/crop_carrot_1.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_carrot_2": {
+   "file": "props/crop_carrot_2.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_carrot_3": {
+   "file": "props/crop_carrot_3.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "icon_crop_carrot": {
+   "file": "props/icon_crop_carrot.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "crop_potato_0": {
+   "file": "props/crop_potato_0.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_potato_1": {
+   "file": "props/crop_potato_1.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_potato_2": {
+   "file": "props/crop_potato_2.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_potato_3": {
+   "file": "props/crop_potato_3.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "icon_crop_potato": {
+   "file": "props/icon_crop_potato.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "crop_cabbage_0": {
+   "file": "props/crop_cabbage_0.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_cabbage_1": {
+   "file": "props/crop_cabbage_1.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_cabbage_2": {
+   "file": "props/crop_cabbage_2.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_cabbage_3": {
+   "file": "props/crop_cabbage_3.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "icon_crop_cabbage": {
+   "file": "props/icon_crop_cabbage.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "crop_strawberry_0": {
+   "file": "props/crop_strawberry_0.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_strawberry_1": {
+   "file": "props/crop_strawberry_1.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_strawberry_2": {
+   "file": "props/crop_strawberry_2.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "crop_strawberry_3": {
+   "file": "props/crop_strawberry_3.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 14
+  },
+  "icon_crop_strawberry": {
+   "file": "props/icon_crop_strawberry.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "pin_normal": {
+   "file": "props/pin_normal.png",
+   "w": 12,
+   "h": 16,
+   "ax": 6,
+   "ay": 13
+  },
+  "pin_today_0": {
+   "file": "props/pin_today_0.png",
+   "w": 12,
+   "h": 16,
+   "ax": 6,
+   "ay": 13
+  },
+  "pin_today_1": {
+   "file": "props/pin_today_1.png",
+   "w": 12,
+   "h": 16,
+   "ax": 6,
+   "ay": 13
+  },
+  "pin_locked": {
+   "file": "props/pin_locked.png",
+   "w": 12,
+   "h": 16,
+   "ax": 6,
+   "ay": 13
+  },
+  "pin_here": {
+   "file": "props/pin_here.png",
+   "w": 12,
+   "h": 16,
+   "ax": 6,
+   "ay": 13
+  },
+  "pin_icon_woods": {
+   "file": "props/pin_icon_woods.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_farmhouse": {
+   "file": "props/pin_icon_farmhouse.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_farm": {
+   "file": "props/pin_icon_farm.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_notice": {
+   "file": "props/pin_icon_notice.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_school": {
+   "file": "props/pin_icon_school.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_museum": {
+   "file": "props/pin_icon_museum.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_market": {
+   "file": "props/pin_icon_market.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_library": {
+   "file": "props/pin_icon_library.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_post": {
+   "file": "props/pin_icon_post.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_station": {
+   "file": "props/pin_icon_station.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_shrine": {
+   "file": "props/pin_icon_shrine.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "pin_icon_map": {
+   "file": "props/pin_icon_map.png",
+   "w": 10,
+   "h": 10,
+   "ax": 5,
+   "ay": 5
+  },
+  "enemy_slime_trail_0": {
+   "file": "enemies/enemy_slime_trail_0.png",
+   "w": 18,
+   "h": 16,
+   "ax": 9,
+   "ay": 15
+  },
+  "enemy_slime_trail_1": {
+   "file": "enemies/enemy_slime_trail_1.png",
+   "w": 18,
+   "h": 16,
+   "ax": 9,
+   "ay": 15
+  },
+  "enemy_slime_battle_idle_0": {
+   "file": "enemies_battle/enemy_slime_battle_idle_0.png",
+   "w": 36,
+   "h": 32,
+   "ax": 18,
+   "ay": 31
+  },
+  "enemy_slime_battle_idle_1": {
+   "file": "enemies_battle/enemy_slime_battle_idle_1.png",
+   "w": 36,
+   "h": 32,
+   "ax": 18,
+   "ay": 31
+  },
+  "enemy_slime_battle_hit_0": {
+   "file": "enemies_battle/enemy_slime_battle_hit_0.png",
+   "w": 36,
+   "h": 32,
+   "ax": 18,
+   "ay": 31
+  },
+  "enemy_slime_battle_poof_0": {
+   "file": "enemies_battle/enemy_slime_battle_poof_0.png",
+   "w": 36,
+   "h": 32,
+   "ax": 18,
+   "ay": 31
+  },
+  "enemy_slime_battle_poof_1": {
+   "file": "enemies_battle/enemy_slime_battle_poof_1.png",
+   "w": 36,
+   "h": 32,
+   "ax": 18,
+   "ay": 31
+  },
+  "enemy_wolf_trail_0": {
+   "file": "enemies/enemy_wolf_trail_0.png",
+   "w": 20,
+   "h": 18,
+   "ax": 10,
+   "ay": 17
+  },
+  "enemy_wolf_trail_1": {
+   "file": "enemies/enemy_wolf_trail_1.png",
+   "w": 20,
+   "h": 18,
+   "ax": 10,
+   "ay": 17
+  },
+  "enemy_wolf_battle_idle_0": {
+   "file": "enemies_battle/enemy_wolf_battle_idle_0.png",
+   "w": 40,
+   "h": 36,
+   "ax": 20,
+   "ay": 35
+  },
+  "enemy_wolf_battle_idle_1": {
+   "file": "enemies_battle/enemy_wolf_battle_idle_1.png",
+   "w": 40,
+   "h": 36,
+   "ax": 20,
+   "ay": 35
+  },
+  "enemy_wolf_battle_hit_0": {
+   "file": "enemies_battle/enemy_wolf_battle_hit_0.png",
+   "w": 40,
+   "h": 36,
+   "ax": 20,
+   "ay": 35
+  },
+  "enemy_wolf_battle_poof_0": {
+   "file": "enemies_battle/enemy_wolf_battle_poof_0.png",
+   "w": 40,
+   "h": 36,
+   "ax": 20,
+   "ay": 35
+  },
+  "enemy_wolf_battle_poof_1": {
+   "file": "enemies_battle/enemy_wolf_battle_poof_1.png",
+   "w": 40,
+   "h": 36,
+   "ax": 20,
+   "ay": 35
+  },
+  "enemy_goblin_trail_0": {
+   "file": "enemies/enemy_goblin_trail_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_goblin_trail_1": {
+   "file": "enemies/enemy_goblin_trail_1.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_goblin_battle_idle_0": {
+   "file": "enemies_battle/enemy_goblin_battle_idle_0.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_goblin_battle_idle_1": {
+   "file": "enemies_battle/enemy_goblin_battle_idle_1.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_goblin_battle_angry_0": {
+   "file": "enemies_battle/enemy_goblin_battle_angry_0.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_goblin_battle_hit_0": {
+   "file": "enemies_battle/enemy_goblin_battle_hit_0.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_goblin_battle_poof_0": {
+   "file": "enemies_battle/enemy_goblin_battle_poof_0.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_goblin_battle_poof_1": {
+   "file": "enemies_battle/enemy_goblin_battle_poof_1.png",
+   "w": 44,
+   "h": 44,
+   "ax": 22,
+   "ay": 43
+  },
+  "enemy_domovoi_trail_0": {
+   "file": "enemies_extras/enemy_domovoi_trail_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_domovoi_trail_1": {
+   "file": "enemies_extras/enemy_domovoi_trail_1.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_domovoi_hit_0": {
+   "file": "enemies_extras/enemy_domovoi_hit_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_domovoi_poof_0": {
+   "file": "enemies_extras/enemy_domovoi_poof_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_domovoi_poof_1": {
+   "file": "enemies_extras/enemy_domovoi_poof_1.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_frost_wisp_trail_0": {
+   "file": "enemies_extras/enemy_frost_wisp_trail_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_frost_wisp_trail_1": {
+   "file": "enemies_extras/enemy_frost_wisp_trail_1.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_frost_wisp_hit_0": {
+   "file": "enemies_extras/enemy_frost_wisp_hit_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_frost_wisp_poof_0": {
+   "file": "enemies_extras/enemy_frost_wisp_poof_0.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_frost_wisp_poof_1": {
+   "file": "enemies_extras/enemy_frost_wisp_poof_1.png",
+   "w": 20,
+   "h": 20,
+   "ax": 10,
+   "ay": 19
+  },
+  "enemy_magpie_trail_0": {
+   "file": "enemies_extras/enemy_magpie_trail_0.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "enemy_magpie_trail_1": {
+   "file": "enemies_extras/enemy_magpie_trail_1.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "enemy_magpie_hit_0": {
+   "file": "enemies_extras/enemy_magpie_hit_0.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "enemy_magpie_poof_0": {
+   "file": "enemies_extras/enemy_magpie_poof_0.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "enemy_magpie_poof_1": {
+   "file": "enemies_extras/enemy_magpie_poof_1.png",
+   "w": 22,
+   "h": 20,
+   "ax": 11,
+   "ay": 19
+  },
+  "drop_slime_crystal": {
+   "file": "drops/drop_slime_crystal.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "drop_pelt": {
+   "file": "drops/drop_pelt.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "drop_fang": {
+   "file": "drops/drop_fang.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "drop_leather_pants": {
+   "file": "drops/drop_leather_pants.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "drop_potion": {
+   "file": "drops/drop_potion.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "prop_woods_bridge": {
+   "file": "props_woods/prop_woods_bridge.png",
+   "w": 40,
+   "h": 28,
+   "ax": 20,
+   "ay": 22
+  },
+  "prop_woods_exit_sign": {
+   "file": "props_woods/prop_woods_exit_sign.png",
+   "w": 20,
+   "h": 24,
+   "ax": 10,
+   "ay": 22
+  },
+  "prop_train_car": {
+   "file": "props/prop_train_car.png",
+   "w": 98,
+   "h": 34,
+   "ax": 49,
+   "ay": 32
+  },
+  "prop_station_bench": {
+   "file": "props/prop_station_bench.png",
+   "w": 32,
+   "h": 16,
+   "ax": 16,
+   "ay": 15
+  },
+  "prop_station_clock": {
+   "file": "props/prop_station_clock.png",
+   "w": 18,
+   "h": 20,
+   "ax": 9,
+   "ay": 10
+  },
+  "prop_speaker_horn": {
+   "file": "props/prop_speaker_horn.png",
+   "w": 16,
+   "h": 26,
+   "ax": 5,
+   "ay": 25
+  },
+  "prop_dusk_stall_red": {
+   "file": "props/prop_dusk_stall_red.png",
+   "w": 38,
+   "h": 30,
+   "ax": 19,
+   "ay": 29
+  },
+  "prop_dusk_stall_blue": {
+   "file": "props/prop_dusk_stall_blue.png",
+   "w": 38,
+   "h": 30,
+   "ax": 19,
+   "ay": 29
+  },
+  "prop_lantern_string": {
+   "file": "props/prop_lantern_string.png",
+   "w": 64,
+   "h": 18,
+   "ax": 32,
+   "ay": 4
+  },
+  "npc_ambient_commuter_idle_0": {
+   "file": "props/npc_ambient_commuter_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_ambient_commuter_idle_1": {
+   "file": "props/npc_ambient_commuter_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_ambient_student_idle_0": {
+   "file": "props/npc_ambient_student_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_ambient_student_idle_1": {
+   "file": "props/npc_ambient_student_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_ambient_elder_idle_0": {
+   "file": "props/npc_ambient_elder_idle_0.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "npc_ambient_elder_idle_1": {
+   "file": "props/npc_ambient_elder_idle_1.png",
+   "w": 16,
+   "h": 20,
+   "ax": 8,
+   "ay": 19
+  },
+  "prop_shrine_gate_unlit": {
+   "file": "props/prop_shrine_gate_unlit.png",
+   "w": 28,
+   "h": 30,
+   "ax": 14,
+   "ay": 28
+  },
+  "prop_shrine_gate_lit": {
+   "file": "props/prop_shrine_gate_lit.png",
+   "w": 28,
+   "h": 30,
+   "ax": 14,
+   "ay": 28
+  },
+  "prop_shrine_gate_unlit_sm": {
+   "file": "props/prop_shrine_gate_unlit_sm.png",
+   "w": 22,
+   "h": 24,
+   "ax": 11,
+   "ay": 23
+  },
+  "prop_shrine_gate_lit_sm": {
+   "file": "props/prop_shrine_gate_lit_sm.png",
+   "w": 22,
+   "h": 24,
+   "ax": 11,
+   "ay": 23
+  },
+  "prop_shrine_bell": {
+   "file": "props/prop_shrine_bell.png",
+   "w": 36,
+   "h": 34,
+   "ax": 18,
+   "ay": 32
+  },
+  "ogonek_float_0": {
+   "file": "ogonek/ogonek_float_0.png",
+   "w": 16,
+   "h": 18,
+   "ax": 8,
+   "ay": 16
+  },
+  "ogonek_float_1": {
+   "file": "ogonek/ogonek_float_1.png",
+   "w": 16,
+   "h": 18,
+   "ax": 8,
+   "ay": 16
+  },
+  "ogonek_float_2": {
+   "file": "ogonek/ogonek_float_2.png",
+   "w": 16,
+   "h": 18,
+   "ax": 8,
+   "ay": 16
+  },
+  "ogonek_float_3": {
+   "file": "ogonek/ogonek_float_3.png",
+   "w": 16,
+   "h": 18,
+   "ax": 8,
+   "ay": 16
+  },
+  "ogonek_hint_pop": {
+   "file": "ogonek/ogonek_hint_pop.png",
+   "w": 18,
+   "h": 20,
+   "ax": 9,
+   "ay": 18
+  },
+  "icon_hint_ogonek": {
+   "file": "icons/icon_hint_ogonek.png",
+   "w": 16,
+   "h": 16,
+   "ax": 8,
+   "ay": 8
+  },
+  "portrait_ogonek_neutral": {
+   "file": "portraits/portrait_ogonek_neutral.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_happy": {
+   "file": "portraits/portrait_ogonek_happy.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_thinking": {
+   "file": "portraits/portrait_ogonek_thinking.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_surprised": {
+   "file": "portraits/portrait_ogonek_surprised.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_talk_0": {
+   "file": "portraits/portrait_ogonek_talk_0.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_talk_1": {
+   "file": "portraits/portrait_ogonek_talk_1.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "portrait_ogonek_talk_2": {
+   "file": "portraits/portrait_ogonek_talk_2.png",
+   "w": 96,
+   "h": 96,
+   "ax": 48,
+   "ay": 96
+  },
+  "ui_battle_msgbox_9s": {
+   "file": "ui_battle/ui_battle_msgbox_9s.png",
+   "w": 24,
+   "h": 24,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_hp_plate_9s": {
+   "file": "ui_battle/ui_hp_plate_9s.png",
+   "w": 24,
+   "h": 20,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_hp_pip_enemy_on": {
+   "file": "ui_battle/ui_hp_pip_enemy_on.png",
+   "w": 7,
+   "h": 6,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_hp_pip_player_on": {
+   "file": "ui_battle/ui_hp_pip_player_on.png",
+   "w": 7,
+   "h": 6,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_hp_pip_off": {
+   "file": "ui_battle/ui_hp_pip_off.png",
+   "w": 7,
+   "h": 6,
+   "ax": 0,
+   "ay": 0
+  },
+  "glyph_cast": {
+   "file": "ui_battle/glyph_cast.png",
+   "w": 9,
+   "h": 9,
+   "ax": 4,
+   "ay": 4
+  },
+  "ui_btn_cast_normal": {
+   "file": "ui_battle/ui_btn_cast_normal.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_cast_pressed": {
+   "file": "ui_battle/ui_btn_cast_pressed.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_cast_disabled": {
+   "file": "ui_battle/ui_btn_cast_disabled.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "glyph_bag": {
+   "file": "ui_battle/glyph_bag.png",
+   "w": 9,
+   "h": 9,
+   "ax": 4,
+   "ay": 4
+  },
+  "ui_btn_bag_normal": {
+   "file": "ui_battle/ui_btn_bag_normal.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_bag_pressed": {
+   "file": "ui_battle/ui_btn_bag_pressed.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_bag_disabled": {
+   "file": "ui_battle/ui_btn_bag_disabled.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "glyph_hint": {
+   "file": "ui_battle/glyph_hint.png",
+   "w": 9,
+   "h": 9,
+   "ax": 4,
+   "ay": 4
+  },
+  "ui_btn_hint_normal": {
+   "file": "ui_battle/ui_btn_hint_normal.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_hint_pressed": {
+   "file": "ui_battle/ui_btn_hint_pressed.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_hint_disabled": {
+   "file": "ui_battle/ui_btn_hint_disabled.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "glyph_run": {
+   "file": "ui_battle/glyph_run.png",
+   "w": 9,
+   "h": 9,
+   "ax": 4,
+   "ay": 4
+  },
+  "ui_btn_run_normal": {
+   "file": "ui_battle/ui_btn_run_normal.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_run_pressed": {
+   "file": "ui_battle/ui_btn_run_pressed.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "ui_btn_run_disabled": {
+   "file": "ui_battle/ui_btn_run_disabled.png",
+   "w": 44,
+   "h": 11,
+   "ax": 0,
+   "ay": 0
+  },
+  "farmer_back_idle_0": {
+   "file": "farmer_back/farmer_back_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_idle_1": {
+   "file": "farmer_back/farmer_back_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_cast_0": {
+   "file": "farmer_back/farmer_back_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_cast_1": {
+   "file": "farmer_back/farmer_back_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "bg_farmhouse_bare": {
+   "file": "backgrounds/bg_farmhouse_bare.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_farmhouse_decorated": {
+   "file": "backgrounds/bg_farmhouse_decorated.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_school": {
+   "file": "backgrounds/bg_school.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_museum": {
+   "file": "backgrounds/bg_museum.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_library": {
+   "file": "backgrounds/bg_library.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_market": {
+   "file": "backgrounds/bg_market.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_shop_counter": {
+   "file": "backgrounds/bg_shop_counter.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_post": {
+   "file": "backgrounds/bg_post.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_notice_panel": {
+   "file": "backgrounds/bg_notice_panel.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_travel_card": {
+   "file": "backgrounds/bg_travel_card.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_farm": {
+   "file": "backgrounds/bg_farm.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_world_map": {
+   "file": "backgrounds/bg_world_map.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_wolf_woods": {
+   "file": "backgrounds/bg_wolf_woods.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_station": {
+   "file": "backgrounds/bg_station.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_lantern_lane": {
+   "file": "backgrounds/bg_lantern_lane.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_shrine": {
+   "file": "backgrounds/bg_shrine.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "bg_battle": {
+   "file": "backgrounds/bg_battle.png",
+   "w": 210,
+   "h": 98,
+   "ax": 0,
+   "ay": 0
+  },
+  "farmer_tone_porcelain_down": {
+   "file": "farmer_tones/farmer_tone_porcelain_down.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_porcelain_right": {
+   "file": "farmer_tones/farmer_tone_porcelain_right.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_porcelain_left": {
+   "file": "farmer_tones/farmer_tone_porcelain_left.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_porcelain_up": {
+   "file": "farmer_tones/farmer_tone_porcelain_up.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_peach_down": {
+   "file": "farmer_tones/farmer_tone_peach_down.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_peach_right": {
+   "file": "farmer_tones/farmer_tone_peach_right.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_peach_left": {
+   "file": "farmer_tones/farmer_tone_peach_left.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_peach_up": {
+   "file": "farmer_tones/farmer_tone_peach_up.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_honey_down": {
+   "file": "farmer_tones/farmer_tone_honey_down.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_honey_right": {
+   "file": "farmer_tones/farmer_tone_honey_right.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_honey_left": {
+   "file": "farmer_tones/farmer_tone_honey_left.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_honey_up": {
+   "file": "farmer_tones/farmer_tone_honey_up.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_caramel_down": {
+   "file": "farmer_tones/farmer_tone_caramel_down.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_caramel_right": {
+   "file": "farmer_tones/farmer_tone_caramel_right.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_caramel_left": {
+   "file": "farmer_tones/farmer_tone_caramel_left.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_caramel_up": {
+   "file": "farmer_tones/farmer_tone_caramel_up.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_espresso_down": {
+   "file": "farmer_tones/farmer_tone_espresso_down.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_espresso_right": {
+   "file": "farmer_tones/farmer_tone_espresso_right.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_espresso_left": {
+   "file": "farmer_tones/farmer_tone_espresso_left.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_tone_espresso_up": {
+   "file": "farmer_tones/farmer_tone_espresso_up.png",
+   "w": 16,
+   "h": 24,
+   "ax": 8,
+   "ay": 23
+  },
+  "farmer_back_porcelain_idle_0": {
+   "file": "farmer_back/farmer_back_porcelain_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_porcelain_idle_1": {
+   "file": "farmer_back/farmer_back_porcelain_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_porcelain_cast_0": {
+   "file": "farmer_back/farmer_back_porcelain_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_porcelain_cast_1": {
+   "file": "farmer_back/farmer_back_porcelain_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_peach_idle_0": {
+   "file": "farmer_back/farmer_back_peach_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_peach_idle_1": {
+   "file": "farmer_back/farmer_back_peach_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_peach_cast_0": {
+   "file": "farmer_back/farmer_back_peach_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_peach_cast_1": {
+   "file": "farmer_back/farmer_back_peach_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_honey_idle_0": {
+   "file": "farmer_back/farmer_back_honey_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_honey_idle_1": {
+   "file": "farmer_back/farmer_back_honey_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_honey_cast_0": {
+   "file": "farmer_back/farmer_back_honey_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_honey_cast_1": {
+   "file": "farmer_back/farmer_back_honey_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_caramel_idle_0": {
+   "file": "farmer_back/farmer_back_caramel_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_caramel_idle_1": {
+   "file": "farmer_back/farmer_back_caramel_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_caramel_cast_0": {
+   "file": "farmer_back/farmer_back_caramel_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_caramel_cast_1": {
+   "file": "farmer_back/farmer_back_caramel_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_espresso_idle_0": {
+   "file": "farmer_back/farmer_back_espresso_idle_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_espresso_idle_1": {
+   "file": "farmer_back/farmer_back_espresso_idle_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_espresso_cast_0": {
+   "file": "farmer_back/farmer_back_espresso_cast_0.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  },
+  "farmer_back_espresso_cast_1": {
+   "file": "farmer_back/farmer_back_espresso_cast_1.png",
+   "w": 32,
+   "h": 40,
+   "ax": 16,
+   "ay": 39
+  }
+ }
+}
