@@ -14,6 +14,7 @@ import { Panels } from './Panels';
 import { Minimap } from './Minimap';
 import { GridWalker, isDirKey, type Dir } from './gridWalker';
 
+const reduceMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const VIEW_W = 210;
 const VIEW_H = 98;
 
@@ -46,6 +47,8 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
   const hitRef = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0 });
   const clock = useRef(0);
+  /** Огонёк trails the farmer on a soft spring (no 24px jump when the farmer turns). */
+  const buddy = useRef({ x: me.current.x - 12, y: me.current.y - 4, vx: 0, vy: 0 });
 
   function spawn(): GridWalker {
     let t: Tile = arrive ?? map.spawn;
@@ -237,7 +240,13 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     if (!ws.decorating) p.drawMarker(ctx, t);
     const all: Drawable[] = [...sorted];
     all.push({ y: p.y + 6, draw: (c) => drawFarmer(c, atlas, p) });
-    all.push({ y: p.y + 7, draw: (c) => draw(c, atlas.get(`ogonek_float_${Math.floor(t * 6) % 4}`), p.x + (p.dir === 'left' ? 12 : -12), p.y - 4 + Math.round(Math.sin(t * 3) * 2)) });
+    const b = buddy.current;
+    const bx = p.x + (p.dir === 'left' ? 12 : p.dir === 'right' ? -12 : -11), by = p.y - 4 + (p.dir === 'up' ? 6 : 0);
+    if (reduceMotion()) { b.x = bx; b.y = by; } else {
+      b.vx += ((bx - b.x) * 40 - b.vx * 11) * dt; b.vy += ((by - b.y) * 40 - b.vy * 11) * dt;
+      b.x += b.vx * dt; b.y += b.vy * dt;
+    }
+    all.push({ y: b.y + 11, draw: (c) => draw(c, atlas.get(`ogonek_float_${Math.floor(t * 6) % 4}`), Math.round(b.x), Math.round(b.y + Math.sin(t * 3) * 2)) });
     if (mapId === 'farm') all.push(...animals(lay, t, atlas, lockedItems));
     all.sort((a, b) => a.y - b.y).forEach((d) => d.draw(ctx));
     if (ws.decorating) {
@@ -279,7 +288,7 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
         <DecorPanel atlas={atlas} mapId={mapId} onPlace={tryPlace} onStore={tryStore} ghostFor={ghostFor} camTile={() => me.current.tile} />
       ) : (
         near && (
-          <button className={`btn gold prompt pop ${lockMsg || (near.plot?.crop && near.plot.stage < RIPE && !wateringUnlocked(world!)) ? 'locked' : ''}`} onClick={() => use(near)}>
+          <button className={`btn gold prompt ${lockMsg || (near.plot?.crop && near.plot.stage < RIPE && !wateringUnlocked(world!)) ? 'locked' : ''}`} onClick={() => use(near)}>
             {lockMsg ? `🔒 ${getDef(near.defId).name}` : near.defId === 'coop' && !world!.eggsReady ? 'Coop · no eggs until tomorrow' : PROMPT[getDef(near.defId).interact!]}
             {near.plot && !lockMsg ? ` · ${plotLabel(near, wateringUnlocked(world!))}` : ''} <span className="key">E</span>
           </button>

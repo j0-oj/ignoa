@@ -39,7 +39,10 @@ body { background: #120d1a; color: var(--paper); font-family: var(--font); overf
 .rise { animation: rise 240ms var(--ease-out) both; }
 .end { color: var(--berry); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 img.ico { image-rendering: pixelated; vertical-align: middle; }
-.toast { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: 600px; top: 72px; padding: 8px 16px; font-weight: 700; font-size: 15px; z-index: 30; }
+.toast { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; max-width: 600px; top: 72px; padding: 8px 16px; font-weight: 700; font-size: 15px; z-index: 30;
+  transition: opacity 400ms ease, transform 400ms ease; }
+@starting-style { .toast { opacity: 0; transform: translateY(-8px); } }
+.toast.rise { animation: none; }
 .float { position: absolute; font-weight: 900; font-size: 30px; color: var(--paper); pointer-events: none; text-shadow: 3px 0 var(--ink), -3px 0 var(--ink), 0 3px var(--ink), 0 -3px var(--ink); animation: floatUp 900ms var(--ease-out) forwards; white-space: nowrap; }
 .float.hurt { color: #ff9a8a; } .float.heal { color: #9cdc7a; } .float.gold { color: var(--gold); }
 .spell { position: absolute; left: 0; top: 0; font-weight: 900; font-size: 26px; color: var(--gold); pointer-events: none; white-space: nowrap;
