@@ -15,6 +15,8 @@ Learn in the Schoolhouse, practise by casting words against monsters in the Cave
 ## Docs
 
 - [My Room, My Farm and the notice board: system & design architecture](docs/architecture/farm-and-home.md)
+- [Story options (recommended: “A Light in the Valley”)](docs/design/story.md)
+- [Game-dev review and next steps](docs/design/next-steps.md)
 
 ## Commands
 
