@@ -8,7 +8,7 @@ import { DROP_NAME, DROP_SPRITE } from './Battle';
 
 export function Results({ atlas }: { atlas: Atlas }) {
   const { screen, drops, lastReward, wasReplay, bonusCoins, lesson, restartLesson, enterCave, say, toast } = useGame();
-  const layers = useMemo(() => buildCave(CAVE.worldWidth, (CAVE.monsterX[2] ?? 330) + 16, CAVE.exitX), []);
+  const layers = useMemo(() => buildCave(CAVE.worldWidth, (CAVE.monsterX[1] ?? 230) + 44, CAVE.exitX), []);
   const loot = drops.reduce<Record<string, number>>((m, d) => ({ ...m, [d]: (m[d] ?? 0) + 1 }), {});
 
   return (
@@ -17,7 +17,7 @@ export function Results({ atlas }: { atlas: Atlas }) {
         {screen === 'won' ? (
           <div className="px res pop">
             <h2>Уро́к 3 про́йден!</h2>
-            <div className="sub">{lesson.titleEn} · floor {lesson.floor} cleared{bonusCoins ? ` · combo bonus +${bonusCoins}` : ''}</div>
+            <div className="sub">{lesson.titleEn} · Эта́ж {lesson.floor} cleared · Медве́дь is at peace{bonusCoins ? ` · combo bonus +${bonusCoins}` : ''}</div>
             <div className="loot">
               {Object.entries(loot).map(([d, n]) => (
                 <span key={d}><Icon atlas={atlas} name={DROP_SPRITE[d as keyof typeof DROP_SPRITE]} scale={2} /> {DROP_NAME[d as keyof typeof DROP_NAME]} ×{n}</span>

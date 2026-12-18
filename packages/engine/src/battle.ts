@@ -79,7 +79,8 @@ export type BattleEvent =
   | { type: 'cast'; text: string; left: number }
   | { type: 'combo'; count: number; reward: 'spark' | 'coins' }
   | { type: 'fizzle'; said: string; damage: number; shielded: boolean; explain: string }
-  | { type: 'defeated'; drops: DropId[] }
+  /** Mercy: monsters are calmed and set free, never killed. */
+  | { type: 'calmed'; drops: DropId[] }
   | { type: 'fainted' }
   | { type: 'hint'; text: string; crossedOut: number | null }
   | { type: 'healed'; amount: number }
@@ -144,7 +145,7 @@ export function step(state: BattleState, action: BattleAction, rng: Rng): { stat
         if (s.left === 0) {
           s.outcome = 'won';
           s.drops = rollDrops(s.monster, rng);
-          events.push({ type: 'defeated', drops: s.drops });
+          events.push({ type: 'calmed', drops: s.drops });
         }
       } else {
         // The missed question goes to the back of the queue: it must be answered correctly to win.

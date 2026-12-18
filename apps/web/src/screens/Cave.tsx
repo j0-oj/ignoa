@@ -17,7 +17,8 @@ export const CAVE_SPRITES = [
 
 export function Cave({ atlas }: { atlas: Atlas }) {
   const { lesson, cave, player, walk, tick, fight, runAway, reviewInClass, toast } = useGame();
-  const bridgeX = (CAVE.monsterX[2] ?? 330) + 16;
+  // Rope bridge over a chasm between the wolf and the goblin
+  const bridgeX = (CAVE.monsterX[1] ?? 230) + 44;
   const layers = useMemo(() => buildCave(CAVE.worldWidth, bridgeX, CAVE.exitX), [bridgeX]);
   const camOf = (x: number) => Math.max(0, Math.min(CAVE.worldWidth - 210, x - 70));
   const allDone = cave.monsters.every((m) => m.state === 'dead');
@@ -34,6 +35,19 @@ export function Cave({ atlas }: { atlas: Atlas }) {
         drawCaveBackground(ctx, layers, cam, t);
         draw(ctx, atlas.get('prop_woods_bridge'), bridgeX + 20 - cam, 75);
         draw(ctx, atlas.get('prop_woods_exit_sign'), CAVE.exitX + 2 - cam, 75);
+        // Lamp niches relit as each monster is calmed (restoration)
+        s.monsters.forEach((m) => {
+          const nx = Math.round(m.x + 18 - cam), lit = m.state !== 'alive';
+          ctx.fillStyle = '#2b1d2a'; ctx.fillRect(nx - 4, 33, 9, 10);
+          ctx.fillStyle = lit ? '#5a3a2a' : '#241a30'; ctx.fillRect(nx - 3, 34, 7, 8);
+          if (lit) { const f = Math.floor(t * 6 + m.index) % 2; ctx.fillStyle = '#f0c85a'; ctx.fillRect(nx - 1, 36 + f, 3, 4 - f); }
+        });
+        // Light first, so darkness never dims monsters, the farmer or the UI
+        const oy = 54 + Math.round(Math.sin(t * 3) * 2);
+        drawLight(ctx, s.x - cam - 14, oy - 8, 48, t, [
+          ...s.monsters.filter((m) => m.state !== 'alive').map((m) => [m.x + 18 - cam, 37, 16] as [number, number, number]),
+          [CAVE.exitX + 8 - cam, 58, 40],
+        ]);
         s.monsters.forEach((m) => {
           if (m.state !== 'alive') return;
           const id = lesson.battle.monsters[m.index]!.id;
@@ -42,9 +56,7 @@ export function Cave({ atlas }: { atlas: Atlas }) {
         });
         const step = s.walking ? Math.floor(t * 8) % 2 : Math.sin(t * 2) > 0 ? 0 : 1;
         draw(ctx, atlas.get('farmer_standin'), s.x - cam, 75 - step);
-        const oy = 54 + Math.round(Math.sin(t * 3) * 2);
         draw(ctx, atlas.get(`ogonek_float_${Math.floor(t * 6) % 4}`), s.x - cam - 14, oy);
-        drawLight(ctx, s.x - cam - 14, oy - 8, 48, t);
       }}
     >
       <div className="hud px-dark">
@@ -53,6 +65,7 @@ export function Cave({ atlas }: { atlas: Atlas }) {
         <Icon atlas={atlas} name="item_bandage" scale={1} /> ×{player.bag.bandage}
       </div>
 
+      <div className="px-wood floor-plaque">Пеще́ра · Эта́ж {lesson.floor}</div>
       <div className="cave-bar px-dark" aria-label="Cave floor progress">
         {cave.monsters.map((m, i) => (
           <span key={m.index} style={{ display: 'contents' }}>

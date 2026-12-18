@@ -88,6 +88,7 @@ img.ico { image-rendering: pixelated; vertical-align: middle; }
 .hud { position: absolute; left: 16px; top: 12px; padding: 6px 10px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 800; }
 .hpmini { width: 90px; height: 10px; background: #2f2131; box-shadow: 0 0 0 2px var(--ink); }
 .hpmini i { display: block; height: 100%; transition: width 300ms var(--ease-out); }
+.floor-plaque { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 30px; padding: 4px 12px; font-weight: 900; font-size: 15px; }
 .walk { position: absolute; right: 20px; bottom: 22px; font-size: 20px; padding: 12px 20px; }
 .review { position: absolute; left: 20px; bottom: 22px; font-size: 15px; padding: 10px 14px; }
 .enc { position: absolute; left: 16px; right: 16px; top: 70px; display: flex; align-items: stretch; gap: 16px; }

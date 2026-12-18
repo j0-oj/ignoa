@@ -49,7 +49,7 @@ export function Battle({ atlas }: { atlas: Atlas }) {
   const [battle, setBattle] = useState<BattleState>(() => startBattle(lesson, spec, player, mathRng));
   const [msgs, setMsgs] = useState<Msg[]>(() => [
     { text: introLine(spec.id, battle.monster.ru) },
-    { text: `Answer all ${battle.total} question${battle.total > 1 ? 's' : ''} to win. Take your time.` },
+    { text: `Answer all ${battle.total} question${battle.total > 1 ? 's' : ''} to calm it. Take your time.` },
   ]);
   const [sub, setSub] = useState<Sub>('msg');
   const [built, setBuilt] = useState<number[]>([]);
@@ -126,8 +126,8 @@ export function Battle({ atlas }: { atlas: Atlas }) {
           e.shielded ? { text: `${ru} strikes back, but your chamomile calm absorbs it. No damage.` } : { text: `${ru} strikes back! −${e.damage} HP.`, fx: 'hurt', dmg: e.damage },
           { who: 'Огонёк', text: `${e.explain}${s.player.hp > 0 ? ' That one will come back later.' : ''}` },
         ];
-      case 'defeated':
-        return [{ text: `${ru} fainted!`, fx: 'faint' }, { text: `Dropped: ${e.drops.map((d) => DROP_NAME[d]).join(', ')}.`, loot: e.drops }];
+      case 'calmed':
+        return [{ text: CALM_LINE[spec.id]?.(ru) ?? `${ru} is calmed.`, fx: 'faint' }, { text: `It leaves you a gift: ${e.drops.map((d) => DROP_NAME[d]).join(', ')}.`, loot: e.drops }];
       case 'fainted':
         return [{ text: 'You fainted… Ири́на Петро́вна walks you back to the Schoolhouse.' }];
       case 'hint':
@@ -168,7 +168,11 @@ export function Battle({ atlas }: { atlas: Atlas }) {
         if (hitT < 0.3) ex += Math.round(4 * Math.sin((hitT / 0.3) * Math.PI * 3));
         if (lungeT < 0.35) ex -= Math.round(14 * Math.sin((lungeT / 0.35) * Math.PI));
         if (a.faint > 0) {
-          if (faintT < 0.9) draw(ctx, atlas.get(frames.poof[Math.floor(faintT * 5) % 2]!), ex, ey);
+          // calmed: it turns and hops happily off its platform
+          if (faintT < 1.1) {
+            const idle = atlas.get(frames.idle[Math.floor(t * 4) % 2]!);
+            draw(ctx, idle, ex + Math.round(faintT * 60), ey - Math.round(Math.abs(Math.sin(faintT * 9)) * 4), { flip: true });
+          }
         } else {
           const sprite = hitT < 0.25 ? atlas.get(frames.hit) : atlas.get(frames.idle[Math.floor(t * 2) % 2]!);
           draw(ctx, hitT < 0.12 ? flashed(sprite) : sprite, ex, ey);
@@ -286,6 +290,13 @@ export function Battle({ atlas }: { atlas: Atlas }) {
   );
 }
 
+const CALM_LINE: Record<string, (ru: string) => string> = {
+  slime: (ru) => `${ru} is calmed! It hops away happily.`,
+  wolf: (ru) => `${ru} is calmed. It wags once and trots off into the dark.`,
+  goblin: (ru) => `${ru} is calmed. It bows and steps aside.`,
+  bear: (ru) => `${ru} sits down and takes the honey. It’s at peace.`,
+};
+
 const REJECT: Record<Extract<BattleEvent, { type: 'rejected' }>['reason'], Msg> = {
   'no-companion': { text: 'You have no companion to ask yet.' },
   'no-sparks': { who: 'Огонёк', text: 'I’m out of sparks… Three clean answers in a row will light me up again.' },
@@ -298,7 +309,7 @@ const REJECT: Record<Extract<BattleEvent, { type: 'rejected' }>['reason'], Msg> 
 
 function introLine(id: string, ru: string) {
   if (id === 'bear') return `The great ${ru} rises. Final boss!`;
-  if (id === 'goblin') return `The ${ru} blocks the rope bridge!`;
+  if (id === 'goblin') return `The ${ru} waits on the far side of the rope bridge!`;
   return `A ${ru} attacks!`;
 }
 

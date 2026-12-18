@@ -136,8 +136,11 @@ export function drawCaveBackground(c: CanvasRenderingContext2D, L: CaveLayers, c
 }
 
 let darkCanvas: HTMLCanvasElement | null = null;
-/** Darkness everywhere except the warm circle of Огонёк's light. */
-export function drawLight(c: CanvasRenderingContext2D, lx: number, ly: number, r: number, t: number) {
+/**
+ * Darkness everywhere except hard-pixel circles of light: Огонёк's glow plus any extra lights
+ * (relit lamp niches, daylight at the exit). Draw it BEFORE monsters and the farmer so they're never dimmed.
+ */
+export function drawLight(c: CanvasRenderingContext2D, lx: number, ly: number, r: number, t: number, extra: Array<[number, number, number]> = []) {
   darkCanvas ??= make(210, 98, () => {});
   const d = darkCanvas.getContext('2d')!;
   d.globalCompositeOperation = 'source-over';
@@ -145,18 +148,14 @@ export function drawLight(c: CanvasRenderingContext2D, lx: number, ly: number, r
   d.fillStyle = 'rgba(10,6,18,.62)';
   d.fillRect(0, 0, 210, 98);
   d.globalCompositeOperation = 'destination-out';
-  const rr = r + Math.sin(t * 7) * 1.5 + Math.sin(t * 3.1);
-  for (const [k, a] of [[1, 0.22], [0.82, 0.45], [0.64, 0.75], [0.46, 1]] as const) {
-    d.fillStyle = `rgba(0,0,0,${a})`;
-    d.beginPath();
-    d.arc(Math.round(lx), Math.round(ly), rr * k, 0, 7);
-    d.fill();
+  const flick = Math.round(Math.sin(t * 7) + Math.sin(t * 3.1) * 0.6);
+  for (const [x, y, rad] of [[lx, ly, r + flick], ...extra] as Array<[number, number, number]>) {
+    for (const [k, a] of [[1, 0.3], [0.8, 0.6], [0.6, 1]] as const) {
+      d.fillStyle = `rgba(0,0,0,${a})`;
+      blob(d, Math.round(x), Math.round(y), Math.round(rad * k), d.fillStyle);
+    }
   }
   c.drawImage(darkCanvas, 0, 0);
-  c.fillStyle = 'rgba(240,200,90,.06)';
-  c.beginPath();
-  c.arc(lx, ly, rr * 0.7, 0, 7);
-  c.fill();
 }
 
 /** PLACEHOLDER battle arena: cave floor, two stone platforms, glowing crystals. Drawn at half-res, shown at 2×. */
