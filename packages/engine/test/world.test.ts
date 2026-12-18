@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  learnWords, wateringUnlocked, WATERING_UNLOCK_WORDS,
+  learnWords, wateringUnlocked, WATERING_UNLOCK_WORDS, plotLocked, plotLimit, nextUnlock, clearLesson, boardHasNews, markBoardSeen, isUnlocked,
   canPlace, claimQuest, collectEggs, everythingReachable, findPath, harvest, moveItem, newWorld, placeFromBag,
   plant, questProgress, ship, sleep, storeItem, walkBlocker, water, FARM, ROOM, type World,
 } from '../src/world/index';
@@ -11,6 +11,7 @@ const ok = (r: { ok: boolean; world?: World; error?: string }) => {
 };
 const WORDS = Array.from({ length: WATERING_UNLOCK_WORDS }, (_, i) => `w${i}`);
 const unlocked = () => learnWords(newWorld(), WORDS);
+const withWords = (n: number) => learnWords(newWorld(), Array.from({ length: n }, (_, i) => `w${i}`));
 const plotUid = (w: World, i: number) => w.maps.farm.items.filter((x) => x.defId === 'plot')[i]!.uid;
 const uidOf = (w: World, map: 'room' | 'farm', defId: string) => w.maps[map].items.find((x) => x.defId === defId)!.uid;
 
@@ -103,7 +104,7 @@ describe('farming and the day cycle', () => {
     expect(w.day).toBe(2);
   });
   it('cabbage needs two watered days per stage', () => {
-    let w = unlocked();
+    let w = withWords(30);
     const uid = plotUid(w, 5);
     w = ok(plant(w, uid, 'cabbage'));
     w = sleep(ok(water(w, uid)));
@@ -112,7 +113,7 @@ describe('farming and the day cycle', () => {
     expect(w.maps.farm.items.find((i) => i.uid === uid)!.plot!.stage).toBe(1);
   });
   it('harvest → ship → sold overnight, shown in the summary', () => {
-    let w = newWorld();
+    let w = withWords(20); // the coop is open from 20 words
     const coins = w.coins;
     w = ok(harvest(w, plotUid(w, 2))); // ripe strawberry
     w = ok(collectEggs(w));
@@ -125,7 +126,7 @@ describe('farming and the day cycle', () => {
   });
   it('planting needs seeds; harvesting needs a ripe crop', () => {
     const w = newWorld();
-    expect(plant(w, plotUid(w, 6), 'strawberry')).toEqual({ ok: false, error: 'no-seed' });
+    expect(plant(w, plotUid(w, 3), 'strawberry')).toEqual({ ok: false, error: 'no-seed' });
     expect(harvest(w, plotUid(w, 0))).toEqual({ ok: false, error: 'not-ripe' });
   });
 });
@@ -159,8 +160,8 @@ describe('word book and the watering unlock', () => {
 
 describe('notice board quests', () => {
   it('tracks progress and pays out once', () => {
-    let w = newWorld();
-    const waterQ = w.quests.find((q) => q.counter === 'words')!;
+    let w = withWords(20);
+    const waterQ = w.quests.find((q) => q.counter === 'watered')!;
     expect(questProgress(w, waterQ)).toBe(0);
     expect(claimQuest(w, waterQ.id).ok).toBe(false);
     const eggs = w.quests.find((q) => q.counter === 'eggs')!;
@@ -188,5 +189,53 @@ describe('pathfinding', () => {
     const w = newWorld();
     const path = findPath(FARM.spawn, { x: 27, y: 7 }, FARM.w, FARM.h, walkBlocker(w.maps.farm, FARM));
     expect(path).not.toBeNull();
+  });
+});
+
+describe('the farm unlock ladder', () => {
+  it('starts small and grows with the word book', () => {
+    const w = newWorld();
+    expect(plotLimit(w)).toBe(5);
+    expect(plotLocked(w, plotUid(w, 4))).toBe(false);
+    expect(plotLocked(w, plotUid(w, 5))).toBe(true);
+    expect(plant(w, plotUid(w, 7), 'carrot')).toEqual({ ok: false, error: 'locked' });
+    expect(isUnlocked(w, 'coop')).toBe(false);
+    expect(collectEggs(w)).toEqual({ ok: false, error: 'locked' });
+    expect(nextUnlock(w)?.id).toBe('water');
+  });
+  it('gives each unlock’s seed packet once', () => {
+    const a = withWords(10);
+    expect(a.inventory['seed:potato']).toBe(3);
+    expect(plotLimit(a)).toBe(10);
+    const b = learnWords(a, ['w0', 'w1']); // no new words, no new gifts
+    expect(b.inventory['seed:potato']).toBe(3);
+    const c = withWords(45);
+    expect(c.inventory['seed:cabbage']).toBe(2);
+    expect(c.inventory['seed:strawberry']).toBe(2);
+    expect(plotLimit(c)).toBe(15);
+    expect(nextUnlock(c)).toBeNull();
+  });
+});
+
+describe('lesson progress', () => {
+  it('first clear pays 60, replays 15, plus combo coins', () => {
+    const w = newWorld();
+    const first = clearLesson(w, 'L03', 2);
+    expect(first.coins).toBe(62);
+    expect(first.firstClear).toBe(true);
+    const again = clearLesson(first.world, 'L03');
+    expect(again.coins).toBe(15);
+    expect(again.world.progress.L03).toEqual({ clears: 2 });
+  });
+});
+
+describe('notice board news', () => {
+  it('shows “!” until read, and again when something new appears', () => {
+    let w = newWorld();
+    expect(boardHasNews(w)).toBe(true);
+    w = markBoardSeen(w);
+    expect(boardHasNews(w)).toBe(false);
+    expect(boardHasNews(sleep(w))).toBe(true); // new day
+    expect(boardHasNews(learnWords(w, WORDS))).toBe(true); // unlock changed the quests
   });
 });

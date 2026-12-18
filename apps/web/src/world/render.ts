@@ -10,7 +10,8 @@ export const WORLD_SPRITES = [
   ...['carrot', 'potato', 'cabbage', 'strawberry'].flatMap((c) => [0, 1, 2, 3].map((s) => `crop_${c}_${s}`)),
   ...['carrot', 'potato', 'cabbage', 'strawberry'].map((c) => `icon_crop_${c}`),
   'npc_chicken_idle_0', 'npc_chicken_idle_1', 'npc_chicken_brown_idle_0', 'npc_chicken_brown_idle_1', 'npc_cow_idle_0', 'npc_cow_idle_1',
-  'farmer_standin', 'farmer_wake', 'farmer_water_down', 'ogonek_float_0', 'ogonek_float_1', 'ogonek_float_2', 'ogonek_float_3', 'prop_nest_eggs',
+  'farmer_standin', 'farmer_wake', 'ui_alert_exclaim_0', 'ui_alert_exclaim_1',
+  ...(['n1', 'n2', 'n3'] as const).flatMap((p) => (['down', 'up', 'left', 'right'] as const).flatMap((d) => [`farmer_${p}_idle_${d}`, ...[0, 1, 2, 3].map((f) => `farmer_${p}_walk_${d}_${f}`)])), 'farmer_water_down', 'ogonek_float_0', 'ogonek_float_1', 'ogonek_float_2', 'ogonek_float_3', 'prop_nest_eggs',
 ];
 
 const rect = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, col: string) => {
@@ -99,13 +100,34 @@ export interface Drawable {
 /** Bottom-centre of an item's footprint, in pixels. */
 export const itemAnchor = (it: { x: number; y: number }, w: number, h: number) => ({ x: (it.x + w / 2) * T, y: (it.y + h) * T - 1 });
 
-export function itemDrawables(layout: Layout, atlas: Atlas, t: number, opts: { eggsReady: boolean; hidden?: number }): { under: Drawable[]; sorted: Drawable[] } {
+export interface DrawState {
+  eggsReady: boolean;
+  hidden?: number;
+  /** Plots past the current unlock: drawn greyed with a lock. */
+  lockedPlots?: Set<number>;
+  /** Items whose use is still locked (coop before 20 words, barn before 30). */
+  lockedItems?: Set<string>;
+  /** The notice board has something new: yellow "!". */
+  boardNews?: boolean;
+}
+
+export function itemDrawables(layout: Layout, atlas: Atlas, t: number, opts: DrawState): { under: Drawable[]; sorted: Drawable[] } {
   const under: Drawable[] = [];
   const sorted: Drawable[] = [];
   for (const it of layout.items) {
     if (it.uid === opts.hidden) continue;
     const d = getDef(it.defId);
-    const draws = (c: CanvasRenderingContext2D) => drawItem(c, atlas, it, t, opts.eggsReady);
+    const draws = (c: CanvasRenderingContext2D) => {
+      drawItem(c, atlas, it, t, opts.eggsReady && !opts.lockedItems?.has(it.defId));
+      const a = itemAnchor(it, d.w, d.h);
+      if (it.defId === 'plot' && opts.lockedPlots?.has(it.uid)) {
+        c.fillStyle = 'rgba(58,42,60,.55)';
+        c.fillRect(it.x * T, it.y * T, T, T);
+        drawLock(c, it.x * T + 5, it.y * T + 5);
+      }
+      if (opts.lockedItems?.has(it.defId)) drawLock(c, Math.round(a.x) - 3, Math.round(a.y) - d.h * T - 14);
+      if (it.defId === 'notice-board' && opts.boardNews) drawExclaim(c, atlas, Math.round(a.x), Math.round(a.y) - 36, t);
+    };
     if (d.layer === 'rug' || d.layer === 'wall') under.push({ y: it.y, draw: draws });
     else sorted.push({ y: (it.y + d.h) * T, draw: draws });
   }
@@ -143,4 +165,36 @@ export function drawGhostTiles(c: CanvasRenderingContext2D, x: number, y: number
   c.strokeStyle = valid ? '#7cc86e' : '#d8584e';
   c.lineWidth = 1;
   c.strokeRect(x * T + 0.5, y * T + 0.5, w * T - 1, h * T - 1);
+}
+
+/** Tiny pixel padlock. */
+export function drawLock(c: CanvasRenderingContext2D, x: number, y: number) {
+  c.fillStyle = '#2b1d2a';
+  c.fillRect(x, y + 2, 6, 5);
+  c.fillRect(x + 1, y, 4, 1);
+  c.fillRect(x + 1, y, 1, 3);
+  c.fillRect(x + 4, y, 1, 3);
+  c.fillStyle = '#c9b8d8';
+  c.fillRect(x + 1, y + 3, 4, 3);
+  c.fillStyle = '#2b1d2a';
+  c.fillRect(x + 2, y + 4, 2, 1);
+}
+
+/** Yellow "!" over the notice board (uses the art pack's sprite once it exists). */
+export function drawExclaim(c: CanvasRenderingContext2D, atlas: Atlas, x: number, y: number, t: number) {
+  const bob = Math.floor(t * 2.5) % 2;
+  const name = `ui_alert_exclaim_${bob}`;
+  if (atlas.has(name)) return draw(c, atlas.get(name), x, y);
+  const yy = y - bob;
+  // outline, then yellow body with a light highlight
+  c.fillStyle = '#2b1d2a';
+  c.fillRect(x - 3, yy - 13, 7, 10);
+  c.fillRect(x - 3, yy - 2, 7, 5);
+  c.fillStyle = '#f6d04d';
+  c.fillRect(x - 2, yy - 12, 5, 8);
+  c.fillRect(x - 2, yy - 1, 5, 3);
+  c.fillStyle = '#fff3b0';
+  c.fillRect(x - 2, yy - 12, 2, 3);
+  c.fillStyle = '#c99a3a';
+  c.fillRect(x + 1, yy - 7, 2, 3);
 }

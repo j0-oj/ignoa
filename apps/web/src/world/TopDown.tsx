@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, type PointerEvent as RPointerEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, type PointerEvent as RPointerEvent } from 'react';
 import {
-  MAPS, RIPE, WATERING_UNLOCK_WORDS, wateringUnlocked, canPlace, collectEggs, findPath, getDef, itemAt, moveItem, placeFromBag, storeItem, tilesOf, accessTiles, walkBlocker,
-  type Interaction, type MapId, type Placed, type Tile,
+  MAPS, RIPE, UNLOCKS, WATERING_UNLOCK_WORDS, boardHasNews, canPlace, collectEggs, getDef, isUnlocked, itemAt, moveItem, placeFromBag, plotLocked,
+  storeItem, accessTiles, walkBlocker, wateringUnlocked,
+  type Interaction, type MapId, type Placed, type Tile, type World,
 } from '@ignoa/engine';
 import { draw, type Atlas } from '../art/atlas';
 import { Stage } from '../stage/Stage';
@@ -10,24 +11,11 @@ import { buildFarmBase, buildRoomBase, drawGhostTiles, drawItem, itemDrawables, 
 import { lockedText, useWorld } from './store';
 import { DecorPanel } from './DecorPanel';
 import { Panels } from './Panels';
+import { Minimap } from './Minimap';
+import { GridWalker, isDirKey, type Dir } from './gridWalker';
 
 const VIEW_W = 210;
 const VIEW_H = 98;
-const SPEED = 64; // art px per second
-
-interface Walker {
-  x: number; // feet, art px
-  y: number;
-  dir: 'up' | 'down' | 'left' | 'right';
-  moving: boolean;
-  path: Tile[];
-  /** Use this item when the path ends. */
-  then: Placed | null;
-  lastTile: string;
-}
-
-const tileOf = (p: { x: number; y: number }): Tile => ({ x: Math.floor(p.x / T), y: Math.floor(p.y / T) });
-const center = (t: Tile) => ({ x: t.x * T + 8, y: t.y * T + 10 });
 
 const PROMPT: Record<Interaction, string> = {
   sleep: 'Sleep',
@@ -40,34 +28,48 @@ const PROMPT: Record<Interaction, string> = {
   well: 'Look into the well',
 };
 
+const unlockWords = (id: (typeof UNLOCKS)[number]['id']) => UNLOCKS.find((u) => u.id === id)!.words;
+const lockedFeature = (w: World, it: Placed): string | null => {
+  if (it.defId === 'coop' && !isUnlocked(w, 'coop')) return `🔒 The coop opens at ${unlockWords('coop')} words (you have ${w.dictionary.length}).`;
+  if (it.defId === 'barn' && !isUnlocked(w, 'cow')) return `🔒 The cow comes at ${unlockWords('cow')} words (you have ${w.dictionary.length}).`;
+  if (it.defId === 'plot' && plotLocked(w, it.uid)) return `🔒 This plot opens when your field grows: ${UNLOCKS.find((u) => (u.plots ?? 0) > 5 && w.dictionary.length < u.words)?.words ?? '—'} words (you have ${w.dictionary.length}).`;
+  return null;
+};
+
 export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
   const map = MAPS[mapId];
   const { world, decorating, decor, overlay, toast, arrive } = useWorld();
   const layout = world!.maps[mapId];
   const base = useMemo(() => (mapId === 'room' ? buildRoomBase(map) : buildFarmBase(map, atlas)), [mapId, map, atlas]);
   const keys = useRef(new Set<string>());
-  const me = useRef<Walker>(spawn());
+  const me = useRef<GridWalker>(spawn());
   const hitRef = useRef<HTMLDivElement>(null);
   const cam = useRef({ x: 0, y: 0 });
+  const clock = useRef(0);
 
-  function spawn(): Walker {
+  function spawn(): GridWalker {
     let t: Tile = arrive ?? map.spawn;
+    let dir: Dir = 'down';
     if (!arrive && mapId === 'room') {
-      // wake up beside the bed
       const bed = layout.items.find((i) => i.defId === 'bed');
-      const spot = bed && accessTiles(bed, walkBlocker(layout, map))[0];
+      const spots = bed ? accessTiles(bed, walkBlocker(layout, map)) : [];
+      // wake up just below the bed if there's room, else beside it
+      const spot = spots.find((sp) => bed && sp.y === bed.y + getDef(bed.defId).h) ?? spots[0];
       if (spot) t = spot;
     }
-    const c = center(t);
-    return { ...c, dir: 'down', moving: false, path: [], then: null, lastTile: `${t.x},${t.y}` };
+    if (arrive && mapId === 'room') dir = 'up';
+    return new GridWalker(t, dir);
   }
+
+  const blockedNow = () => walkBlocker(useWorld.getState().world!.maps[mapId], map);
 
   /* ------------------------------------------------ interacting */
   function use(it: Placed) {
     const ws = useWorld.getState();
     const w = ws.world!;
-    const d = getDef(it.defId);
-    switch (d.interact) {
+    const lock = lockedFeature(w, it);
+    if (lock) return ws.say(lock);
+    switch (getDef(it.defId).interact) {
       case 'sleep': return ws.open({ kind: 'sleep' });
       case 'board': return ws.open({ kind: 'board' });
       case 'ship': return ws.open({ kind: 'ship' });
@@ -77,8 +79,7 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
       case 'nest': return ws.apply(collectEggs(w), 'You collect 2 eggs (я́йца)!') || undefined;
       case 'plot': {
         const p = it.plot;
-        if (!p?.crop) return ws.open({ kind: 'plant', uid: it.uid });
-        if (p.stage >= RIPE) return ws.open({ kind: 'plant', uid: it.uid });
+        if (!p?.crop || p.stage >= RIPE) return ws.open({ kind: 'plant', uid: it.uid });
         if (!wateringUnlocked(w)) return ws.say(lockedText(w.dictionary.length));
         if (p.watered) return ws.say('Already watered today. It’ll grow overnight.');
         return ws.open({ kind: 'water', uid: it.uid });
@@ -86,40 +87,32 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     }
   }
 
+  /** What E / Space uses: the thing you're facing, else something you're standing at. */
   function nearby(): Placed | null {
-    const w = useWorld.getState().world!;
-    const lay = w.maps[mapId];
+    const lay = useWorld.getState().world!.maps[mapId];
+    const p = me.current;
+    const f = p.facing();
+    const ahead = itemAt(lay, f.x, f.y, ['floor', 'rug']);
+    if (ahead && getDef(ahead.defId).interact) return ahead;
+    const under = itemAt(lay, p.tile.x, p.tile.y, ['rug']);
+    if (under && getDef(under.defId).interact) return under;
     const blocked = walkBlocker(lay, map);
-    const here = tileOf(me.current);
-    let best: Placed | null = null;
-    let bestD = Infinity;
-    for (const it of lay.items) {
-      const d = getDef(it.defId);
-      if (!d.interact) continue;
-      if (!accessTiles(it, blocked).some((t) => t.x === here.x && t.y === here.y)) continue;
-      const fp = tilesOf(it, d);
-      const cx = (fp[0]!.x + d.w / 2) * T, cy = (fp[0]!.y + d.h / 2) * T;
-      const dist = Math.hypot(cx - me.current.x, cy - me.current.y) - (it.defId === 'plot' ? 8 : 0);
-      if (dist < bestD) { bestD = dist; best = it; }
-    }
-    return best;
+    return lay.items.find((it) => getDef(it.defId).interact && accessTiles(it, blocked).some((t) => t.x === p.tile.x && t.y === p.tile.y)) ?? null;
   }
 
-  function walkTo(target: Tile, then: Placed | null = null) {
-    const lay = useWorld.getState().world!.maps[mapId];
-    const blocked = walkBlocker(lay, map);
+  function walkTo(target: Tile, item: Placed | null = null) {
+    const blocked = blockedNow();
+    const p = me.current;
     let goal = target;
-    if (then) {
-      const spots = accessTiles(then, blocked);
+    let face: Tile | undefined;
+    if (item) {
+      const d = getDef(item.defId);
+      const spots = accessTiles(item, blocked);
       if (!spots.length) return useWorld.getState().say('You can’t reach that.');
-      const here = tileOf(me.current);
-      goal = spots.reduce((a, b) => (Math.hypot(a.x - here.x, a.y - here.y) <= Math.hypot(b.x - here.x, b.y - here.y) ? a : b));
+      goal = spots.reduce((a, b) => (Math.abs(a.x - p.tile.x) + Math.abs(a.y - p.tile.y) <= Math.abs(b.x - p.tile.x) + Math.abs(b.y - p.tile.y) ? a : b));
+      if (d.solid) face = { x: Math.min(Math.max(goal.x, item.x), item.x + d.w - 1), y: Math.min(Math.max(goal.y, item.y), item.y + d.h - 1) };
     }
-    const path = findPath(tileOf(me.current), goal, map.w, map.h, blocked);
-    if (path === null) return;
-    me.current.path = path;
-    me.current.then = then;
-    if (!path.length && then) { me.current.then = null; use(then); }
+    p.walkTo(goal, blocked, map.w, map.h, clock.current, item ? () => use(item) : undefined, face);
   }
 
   /* ------------------------------------------------ decorating */
@@ -146,7 +139,7 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     const down = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey) return;
       const ws = useWorld.getState();
-      if (ws.overlay) return;
+      if (ws.overlay || ws.menuOpen) return;
       const k = e.key.toLowerCase();
       if (ws.decorating) {
         const g = ws.decor.ghost;
@@ -157,12 +150,7 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
         if (k === 'backspace' || k === 'delete') tryStore();
         return;
       }
-      if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) {
-        e.preventDefault();
-        keys.current.add(k);
-        me.current.path = [];
-        me.current.then = null;
-      }
+      if (isDirKey(k)) { e.preventDefault(); keys.current.add(k); }
       if (k === 'e' || k === ' ') {
         e.preventDefault();
         const it = nearby();
@@ -170,11 +158,14 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
       }
     };
     const up = (e: KeyboardEvent) => keys.current.delete(e.key.toLowerCase());
+    const blur = () => keys.current.clear();
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
+    window.addEventListener('blur', blur);
     return () => {
       window.removeEventListener('keydown', down);
       window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', blur);
     };
   }, [mapId]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -200,19 +191,36 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     }
     const it = itemAt(lay, tile.x, tile.y, ['floor', 'rug', 'wall']);
     if (it && getDef(it.defId).interact) walkTo(tile, it);
-    else walkTo(tile);
+    else if (!me.current.walkTo(tile, blockedNow(), map.w, map.h, clock.current)) {
+      // tapped something solid with nothing to use: walk next to it instead
+      const blocked = blockedNow();
+      const near = [[0, 1], [1, 0], [-1, 0], [0, -1]].map(([dx, dy]) => ({ x: tile.x + dx!, y: tile.y + dy! })).find((t) => !blocked(t.x, t.y));
+      if (near) me.current.walkTo(near, blocked, map.w, map.h, clock.current);
+    }
   }
 
   /* ------------------------------------------------ frame */
   const drawFrame = (ctx: CanvasRenderingContext2D, t: number, dt: number) => {
+    clock.current = t;
     const ws = useWorld.getState();
     const w = ws.world!;
     const lay = w.maps[mapId];
     const blocked = walkBlocker(lay, map);
     const p = me.current;
-    if (!ws.overlay && !ws.decorating) step(p, dt, blocked, lay);
+    if (!ws.overlay && !ws.decorating && !ws.menuOpen) {
+      const entered = p.update(dt, keys.current, t, blocked);
+      if (entered) {
+        const warp = map.warps.find((wp) => wp.x === entered.x && wp.y === entered.y);
+        if (warp) {
+          keys.current.clear();
+          p.stop();
+          if (warp.to === 'village') useGame.getState().openMap();
+          else ws.goTo(warp.to, warp.arrive);
+        }
+      }
+    }
 
-    // camera follows the farmer, clamped to the map (centred if the map is smaller than the view)
+    // camera locked on the farmer (whole pixels: no shimmer); centred when the map is smaller than the view
     const mw = map.w * T, mh = map.h * T;
     cam.current.x = mw <= VIEW_W ? -(VIEW_W - mw) / 2 : Math.max(0, Math.min(mw - VIEW_W, Math.round(p.x - VIEW_W / 2)));
     cam.current.y = mh <= VIEW_H ? -(VIEW_H - mh) / 2 : Math.max(0, Math.min(mh - VIEW_H, Math.round(p.y - VIEW_H / 2)));
@@ -222,16 +230,16 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     ctx.translate(-Math.round(cam.current.x), -Math.round(cam.current.y));
     ctx.drawImage(base, 0, 0);
     const hidden = ws.decorating && ws.decor.sel?.from === 'map' ? ws.decor.sel.uid : undefined;
-    const { under, sorted } = itemDrawables(lay, atlas, t, { eggsReady: w.eggsReady, hidden });
+    const lockedPlots = new Set(lay.items.filter((i) => i.defId === 'plot' && plotLocked(w, i.uid)).map((i) => i.uid));
+    const lockedItems = new Set<string>([...(isUnlocked(w, 'coop') ? [] : ['coop']), ...(isUnlocked(w, 'cow') ? [] : ['barn'])]);
+    const { under, sorted } = itemDrawables(lay, atlas, t, { eggsReady: w.eggsReady, hidden, lockedPlots, lockedItems, boardNews: boardHasNews(w) });
     under.forEach((d) => d.draw(ctx));
+    if (!ws.decorating) p.drawMarker(ctx, t);
     const all: Drawable[] = [...sorted];
-    // farmer + Огонёк
-    const bob = p.moving ? Math.floor(t * 8) % 2 : 0;
-    all.push({ y: p.y + 6, draw: (c) => draw(c, atlas.get('farmer_standin'), p.x, p.y + 8 - bob) });
+    all.push({ y: p.y + 6, draw: (c) => drawFarmer(c, atlas, p) });
     all.push({ y: p.y + 7, draw: (c) => draw(c, atlas.get(`ogonek_float_${Math.floor(t * 6) % 4}`), p.x + (p.dir === 'left' ? 12 : -12), p.y - 4 + Math.round(Math.sin(t * 3) * 2)) });
-    if (mapId === 'farm') all.push(...animals(lay, t, atlas));
+    if (mapId === 'farm') all.push(...animals(lay, t, atlas, lockedItems));
     all.sort((a, b) => a.y - b.y).forEach((d) => d.draw(ctx));
-    // decorating: grid + ghost
     if (ws.decorating) {
       ctx.strokeStyle = 'rgba(244,234,213,.12)';
       ctx.lineWidth = 1;
@@ -249,51 +257,12 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
     ctx.restore();
   };
 
-  function step(p: Walker, dt: number, blocked: (x: number, y: number) => boolean, lay: typeof layout) {
-    let dx = 0, dy = 0;
-    const k = keys.current;
-    if (k.has('w') || k.has('arrowup')) dy -= 1;
-    if (k.has('s') || k.has('arrowdown')) dy += 1;
-    if (k.has('a') || k.has('arrowleft')) dx -= 1;
-    if (k.has('d') || k.has('arrowright')) dx += 1;
-    if (!dx && !dy && p.path.length) {
-      const c = center(p.path[0]!);
-      const tx = c.x - p.x, ty = c.y - p.y, dist = Math.hypot(tx, ty);
-      if (dist < 1.5) {
-        p.x = c.x; p.y = c.y;
-        p.path.shift();
-        if (!p.path.length && p.then) { const it = p.then; p.then = null; use(it); }
-      } else { dx = tx / dist; dy = ty / dist; }
-    }
-    p.moving = !!(dx || dy);
-    if (p.moving) {
-      if (Math.abs(dx) > Math.abs(dy)) p.dir = dx < 0 ? 'left' : 'right'; else p.dir = dy < 0 ? 'up' : 'down';
-      const len = Math.hypot(dx, dy);
-      const nx = p.x + (dx / len) * SPEED * dt, ny = p.y + (dy / len) * SPEED * dt;
-      const free = (x: number, y: number) => ![[-5, -2], [5, -2], [-5, 3], [5, 3]].some(([ox, oy]) => blocked(Math.floor((x + ox!) / T), Math.floor((y + oy!) / T)));
-      if (free(nx, p.y)) p.x = nx;
-      if (free(p.x, ny)) p.y = ny;
-    }
-    // doors and the farm gate
-    const here = tileOf(p);
-    const key = `${here.x},${here.y}`;
-    if (key !== p.lastTile) {
-      p.lastTile = key;
-      const warp = map.warps.find((wp) => wp.x === here.x && wp.y === here.y);
-      if (warp) {
-        keys.current.clear();
-        p.path = [];
-        if (warp.to === 'village') useGame.getState().fromFarm();
-        else useWorld.getState().goTo(warp.to, warp.arrive);
-      }
-    }
-    void lay;
-  }
-
   if (import.meta.env.DEV) Object.assign(window, { __tapTile: handleTile, __world: useWorld, __me: me });
 
+  const getMe = useCallback(() => me.current.tile, []);
   const near = !decorating && !overlay ? nearby() : null;
   const sel = decor.sel;
+  const lockMsg = near ? lockedFeature(world!, near) : null;
 
   return (
     <Stage draw={drawFrame}>
@@ -305,23 +274,37 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
       <button className={`btn decor-toggle ${decorating ? 'gold' : ''}`} onClick={() => useWorld.getState().setDecorating(!decorating)}>
         {decorating ? '✓ Done' : '✎ Decorate'}
       </button>
+      {mapId === 'farm' && !decorating && <Minimap world={world!} getMe={getMe} onWalk={(t) => handleTile(t)} />}
       {decorating ? (
-        <DecorPanel atlas={atlas} mapId={mapId} onPlace={tryPlace} onStore={tryStore} ghostFor={ghostFor} camTile={() => tileOf(me.current)} />
+        <DecorPanel atlas={atlas} mapId={mapId} onPlace={tryPlace} onStore={tryStore} ghostFor={ghostFor} camTile={() => me.current.tile} />
       ) : (
         near && (
-          <button className={`btn gold prompt pop ${near.plot?.crop && near.plot.stage < RIPE && !wateringUnlocked(world!) ? 'locked' : ''}`} onClick={() => use(near)}>
-            {near.defId === 'coop' && !world!.eggsReady ? 'Coop · no eggs until tomorrow' : PROMPT[getDef(near.defId).interact!]}
-            {near.plot ? ` · ${plotLabel(near, wateringUnlocked(world!))}` : ''} <span className="key">E</span>
+          <button className={`btn gold prompt pop ${lockMsg || (near.plot?.crop && near.plot.stage < RIPE && !wateringUnlocked(world!)) ? 'locked' : ''}`} onClick={() => use(near)}>
+            {lockMsg ? `🔒 ${getDef(near.defId).name}` : near.defId === 'coop' && !world!.eggsReady ? 'Coop · no eggs until tomorrow' : PROMPT[getDef(near.defId).interact!]}
+            {near.plot && !lockMsg ? ` · ${plotLabel(near, wateringUnlocked(world!))}` : ''} <span className="key">E</span>
           </button>
         )
       )}
       {!decorating && !near && !sel && (
-        <div className="hint-line">{mapId === 'room' ? 'Tap a spot to walk · the door leads out to the farm' : 'Tap to walk · the gate on the right leads to the village'}</div>
+        <div className="hint-line">{mapId === 'room' ? 'Tap a tile to walk · the door leads out to the farm' : 'Tap a tile to walk · the gate on the right opens the map'}</div>
       )}
       <Panels atlas={atlas} />
       {toast && <div className="toast px rise">{toast}</div>}
     </Stage>
   );
+}
+
+/** Walk frames from the art pack when they exist; until then a 1px footstep bob tied to distance walked. */
+function drawFarmer(c: CanvasRenderingContext2D, atlas: Atlas, p: GridWalker) {
+  const x = Math.round(p.x + p.bumpX), y = Math.round(p.y + p.bumpY);
+  const frame = Math.floor(p.walked / 4) % 4;
+  const walkName = `farmer_n1_walk_${p.dir}_${frame}`, idleName = `farmer_n1_idle_${p.dir}`;
+  c.fillStyle = 'rgba(43,29,42,.28)';
+  const step = p.moving ? Math.floor(p.walked / 8) % 2 : 0;
+  c.fillRect(x - (step ? 4 : 5), y + 7, step ? 8 : 10, 2);
+  if (p.moving && atlas.has(walkName)) return draw(c, atlas.get(walkName), x, y + 8);
+  if (!p.moving && atlas.has(idleName)) return draw(c, atlas.get(idleName), x, y + 8);
+  draw(c, atlas.get('farmer_standin'), x, y + 8 - step, { flip: p.dir === 'left' });
 }
 
 function plotLabel(it: Placed, canWater: boolean) {
@@ -332,11 +315,11 @@ function plotLabel(it: Placed, canWater: boolean) {
   return p.watered ? 'watered' : 'needs water';
 }
 
-/* Chickens near the coop and the cow by the barn: decoration that follows where you put them. */
-function animals(lay: { items: Placed[] }, t: number, atlas: Atlas): Drawable[] {
+/* Chickens near the coop and the cow by the barn, once they've joined the farm. */
+function animals(lay: { items: Placed[] }, t: number, atlas: Atlas, locked: Set<string>): Drawable[] {
   const out: Drawable[] = [];
   const coop = lay.items.find((i) => i.defId === 'coop');
-  if (coop) {
+  if (coop && !locked.has('coop')) {
     [0, 1].forEach((k) => {
       const x = (coop.x + 2.5) * T + Math.sin(t * 0.6 + k * 2) * 14;
       const y = (coop.y + 2.6) * T + Math.cos(t * 0.5 + k) * 5;
@@ -345,7 +328,7 @@ function animals(lay: { items: Placed[] }, t: number, atlas: Atlas): Drawable[] 
     });
   }
   const barn = lay.items.find((i) => i.defId === 'barn');
-  if (barn) {
+  if (barn && !locked.has('barn')) {
     const x = (barn.x - 0.8) * T + Math.sin(t * 0.3) * 6, y = (barn.y + 2) * T;
     out.push({ y, draw: (c) => draw(c, atlas.get(`npc_cow_idle_${Math.floor(t * 1.5) % 2}`), x, y, { flip: Math.cos(t * 0.3) > 0 }) });
   }

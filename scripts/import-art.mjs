@@ -14,5 +14,5 @@ const sprites = {};
 for (const [name, s] of Object.entries(manifest.sprites)) {
   sprites[name] = { file: s.file1x.replace(/^png\/1x\//, ''), w: s.width, h: s.height, ax: s.anchor?.[0] ?? 0, ay: s.anchor?.[1] ?? 0 };
 }
-writeFileSync(join(out, 'sprites.json'), JSON.stringify({ source: manifest.project ?? 'art pack', battleLayout: manifest.battleLayout, sprites }, null, 1));
+writeFileSync(join(out, 'sprites.json'), JSON.stringify({ source: manifest.project ?? 'art pack', battleLayout: manifest.battleLayout, mapPins: manifest.mapPins, sprites }, null, 1));
 console.log(`Imported ${Object.keys(sprites).length} sprites into apps/web/public/art`);

@@ -189,7 +189,7 @@ export function Battle({ atlas }: { atlas: Atlas }) {
         if (T - a.heal < 0.4) { ctx.fillStyle = `rgba(156,220,122,${0.3 - (T - a.heal) * 0.7})`; ctx.fillRect(0, 0, 210, 98); }
       }}
     >
-      <div className="plate px" style={{ left: 16, top: 16, width: 336 }}>
+      <div className="plate px" style={{ left: 64, top: 16, width: 300 }}>
         <div className="nm">{battle.monster.ru}<small>{battle.monster.en}</small><span className="lv">{spec.boss ? 'Final boss' : ['Easy', 'Medium', 'Hard'][Math.min(2, battleIndex ?? 0)]}</span></div>
         <div className="row"><span className="tag">Q</span><div className="qpips">{pips.map((on, i) => <span key={i} className={on ? 'on' : ''} />)}</div></div>
       </div>

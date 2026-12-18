@@ -29,7 +29,7 @@ const fresh = (): Progress => ({ done: false, wrong: [], page: 0, built: [], bad
 export const SCHOOL_SPRITES = ['bg_school', 'npc_irina_idle_0', 'npc_irina_idle_1', 'farmer_standin'];
 
 export function School({ atlas }: { atlas: Atlas }) {
-  const { lesson, teachStep, screen, reviewing, nextTeachStep, skipToReady, enterCave, restartLesson, backToCave } = useGame();
+  const { lesson, teachStep, screen, reviewing, nextTeachStep, skipToReady, enterCave, restartLesson, backToCave, leaveLesson } = useGame();
   const ready = screen === 'ready';
   const step = lesson.teach[teachStep] as unknown as Step;
   const [p, setP] = useState<Progress>(fresh);
@@ -75,7 +75,8 @@ export function School({ atlas }: { atlas: Atlas }) {
       <div className="plaque px-wood">
         <span className="ru">Уро́к 3 · {lesson.title}</span>
         {lesson.titleEn}{' '}
-        {!ready && <button className="btn small" onClick={skipToReady}>skip ›</button>}
+        {!ready && <button className="btn small" onClick={skipToReady}>skip ›</button>}{' '}
+        <button className="btn small" onClick={leaveLesson} aria-label="Leave class">✕ Leave class</button>
       </div>
 
       <div className="board pop" key={`${teachStep}-${p.page}-${ready}`}>

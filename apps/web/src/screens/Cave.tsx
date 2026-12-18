@@ -5,6 +5,7 @@ import { Stage } from '../stage/Stage';
 import { CAVE, useGame } from '../game/store';
 import { buildCave, drawCaveBackground, drawLight } from '../scenes/cave';
 import { Icon, hpColor } from '../ui/bits';
+import { useWorld } from '../world/store';
 
 const MON_ICON = ['drop_slime_crystal', 'drop_pelt', 'drop_leather_pants', 'drop_honey_jar'];
 const trailSprite = (id: string, frame: number) => `enemy_${id}_trail_${frame}`;
@@ -29,7 +30,7 @@ export function Cave({ atlas }: { atlas: Atlas }) {
   return (
     <Stage
       draw={(ctx, t, dt) => {
-        tick(dt);
+        if (!useWorld.getState().menuOpen) tick(dt);
         const s = useGame.getState().cave;
         const cam = camOf(s.x);
         drawCaveBackground(ctx, layers, cam, t);

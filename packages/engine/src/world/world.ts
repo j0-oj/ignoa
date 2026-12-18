@@ -74,6 +74,12 @@ export interface World {
   lessonCleared: boolean;
   /** Your personal dictionary (word book): item ids of words from lessons you've cleared. Watering reviews only these. */
   dictionary: string[];
+  /** Lesson progress: how many times each lesson's cave floor was cleared (first clear pays more). */
+  progress: Record<string, { clears: number }>;
+  /** Farm unlocks already granted (so seed gifts are given once). */
+  unlocked: string[];
+  /** What the player last saw on the notice board; anything newer shows a yellow "!". */
+  boardSeen: string;
   nextUid: number;
 }
 
@@ -102,7 +108,7 @@ export function newWorld(): World {
   const farm: Layout = {
     map: 'farm',
     items: [
-      p('notice-board', 8, 5),
+      p('notice-board', 5, 5), // beside the farmhouse door
       p('shipping-bin', 8, 9),
       p('coop', 19, 3),
       p('barn', 22, 10),
@@ -115,7 +121,7 @@ export function newWorld(): World {
     version: 1,
     day: 1,
     coins: 100,
-    inventory: { 'seed:carrot': 3, 'seed:cabbage': 2, 'furniture:armchair': 1, 'furniture:potted-plant': 2, 'furniture:picture': 1 },
+    inventory: { 'seed:carrot': 3, 'furniture:armchair': 1, 'furniture:potted-plant': 2, 'furniture:picture': 1 },
     maps: { room, farm },
     shipping: {},
     today: { watered: 0, shipped: 0, eggs: 0 },
@@ -124,6 +130,9 @@ export function newWorld(): World {
     quests: [],
     lessonCleared: false,
     dictionary: [],
+    progress: {},
+    unlocked: ['start'],
+    boardSeen: '',
     nextUid: uid,
   };
   w.quests = dailyQuests(w);
@@ -137,26 +146,97 @@ const add = (inv: Record<string, number>, item: string, n: number) => {
 };
 const find = (w: World, map: MapId, uid: number) => w.maps[map].items.find((i) => i.uid === uid);
 
-export type Result = { ok: true; world: World } | { ok: false; error: PlaceError | 'no-seed' | 'not-ripe' | 'already-watered' | 'nothing' | 'not-enough-coins' | 'essential' | 'watering-locked' };
+export type Result = { ok: true; world: World } | { ok: false; error: PlaceError | 'no-seed' | 'not-ripe' | 'already-watered' | 'nothing' | 'not-enough-coins' | 'essential' | 'watering-locked' | 'locked' };
 
-/* ------------------------------------------------------------------ word book & the watering unlock */
+/* ------------------------------------------------------------------ word book & the farm unlock ladder */
+
+/**
+ * The farm opens up as your word book grows: every chore is a way of reviewing your own words,
+ * so each one waits until you have enough words for it. Numbers live here, in one place.
+ */
+export interface Unlock {
+  id: 'start' | 'water' | 'coop' | 'cow' | 'field';
+  words: number;
+  title: string;
+  detail: string;
+  /** Usable garden plots from this unlock on. */
+  plots?: number;
+  /** Seed packets given once, when it unlocks. */
+  seeds?: Partial<Record<CropId, number>>;
+}
+
+export const UNLOCKS: Unlock[] = [
+  { id: 'start', words: 0, title: 'Your farm', detail: '5 plots, carrots, the shipping bin and the notice board. Rain waters the crops.', plots: 5 },
+  { id: 'water', words: 10, title: 'Watering by review', detail: 'Water crops by answering a word from your word book. +5 plots and potato seeds.', plots: 10, seeds: { potato: 3 } },
+  { id: 'coop', words: 20, title: 'The chicken coop', detail: 'Collect eggs from the coop.', seeds: {} },
+  { id: 'cow', words: 30, title: 'The cow', detail: 'Visit the barn. Cabbage seeds.', seeds: { cabbage: 2 } },
+  { id: 'field', words: 45, title: 'A bigger field', detail: '+5 plots and strawberry seeds.', plots: 15, seeds: { strawberry: 2 } },
+];
+
+export const isUnlocked = (w: World, id: Unlock['id']) => w.dictionary.length >= UNLOCKS.find((u) => u.id === id)!.words;
+export const nextUnlock = (w: World): Unlock | null => UNLOCKS.find((u) => w.dictionary.length < u.words) ?? null;
+export const plotLimit = (w: World) => Math.max(...UNLOCKS.filter((u) => w.dictionary.length >= u.words && u.plots).map((u) => u.plots!));
+
+/** Plots are usable in the order they were made; the rest stay locked until the field grows. */
+export function plotLocked(w: World, uid: number): boolean {
+  const order = w.maps.farm.items.filter((i) => i.defId === 'plot').map((i) => i.uid).sort((a, b) => a - b);
+  return order.indexOf(uid) >= plotLimit(w);
+}
 
 /** Watering is a review of your own words, so it opens once the word book has this many. */
-export const WATERING_UNLOCK_WORDS = 10;
-export const wateringUnlocked = (w: World) => w.dictionary.length >= WATERING_UNLOCK_WORDS;
+export const WATERING_UNLOCK_WORDS = UNLOCKS.find((u) => u.id === 'water')!.words;
+export const wateringUnlocked = (w: World) => isUnlocked(w, 'water');
 
-/** Add words to the word book (e.g. every word of a lesson whose cave floor you cleared). */
+/** Add words to the word book (e.g. every word of a lesson whose cave floor you cleared). Grants new unlocks. */
 export function learnWords(w: World, ids: string[]): World {
   const n = clone(w);
   for (const id of ids) if (!n.dictionary.includes(id)) n.dictionary.push(id);
-  if (!wateringUnlocked(w) && wateringUnlocked(n)) n.quests = dailyQuests(n);
+  let changed = false;
+  for (const u of UNLOCKS) {
+    if (n.dictionary.length >= u.words && !n.unlocked.includes(u.id)) {
+      n.unlocked.push(u.id);
+      for (const [crop, qty] of Object.entries(u.seeds ?? {})) add(n.inventory, `seed:${crop}`, qty!);
+      changed = true;
+    }
+  }
+  if (changed) n.quests = mergeQuests(n.quests, dailyQuests(n));
   return n;
+}
+
+/** Keep progress on quests that still exist; add the new ones. */
+function mergeQuests(old: Quest[], fresh: Quest[]): Quest[] {
+  return fresh.map((q) => old.find((o) => o.id === q.id) ?? q);
+}
+
+/* ------------------------------------------------------------------ lesson progress */
+
+/** Record a cleared cave floor. Returns the coins it paid: first clear 60, replays 15 (+ combo bonus). */
+export function clearLesson(w: World, lessonId: string, bonusCoins = 0): { world: World; coins: number; firstClear: boolean } {
+  const n = clone(w);
+  const prev = n.progress[lessonId]?.clears ?? 0;
+  const coins = (prev === 0 ? 60 : 15) + bonusCoins;
+  n.progress[lessonId] = { clears: prev + 1 };
+  n.coins += coins;
+  n.lessonCleared = true;
+  return { world: n, coins, firstClear: prev === 0 };
+}
+
+/* ------------------------------------------------------------------ notice board "!" */
+
+const boardKey = (w: World) => `${w.day}|${w.quests.map((q) => q.id).join(',')}`;
+/** Something new on the board: a new day's summary, or new quests (for example after an unlock). */
+export const boardHasNews = (w: World) => w.boardSeen !== boardKey(w);
+export function markBoardSeen(w: World): World {
+  return { ...w, boardSeen: boardKey(w) };
 }
 
 /** Bring an older save up to date (fields added after it was written). */
 export function migrateWorld(w: World): World {
   const n = clone(w);
   n.dictionary ??= [];
+  n.progress ??= {};
+  n.boardSeen ??= '';
+  n.unlocked ??= UNLOCKS.filter((u) => n.dictionary.length >= u.words).map((u) => u.id);
   return n;
 }
 
@@ -207,12 +287,20 @@ export function buy(w: World, item: string, price: number, qty = 1): Result {
   return { ok: true, world: n };
 }
 
+/** Put things in the bag (e.g. monster drops after a cave floor). */
+export function addItems(w: World, items: Record<string, number>): World {
+  const n = clone(w);
+  for (const [k, q] of Object.entries(items)) add(n.inventory, k, q);
+  return n;
+}
+
 /* ------------------------------------------------------------------ farming */
 
 export function plant(w: World, uid: number, crop: CropId): Result {
   const it = find(w, 'farm', uid);
   if (!it?.plot) return { ok: false, error: 'nothing' };
   if (it.plot.crop) return { ok: false, error: 'plot-in-use' };
+  if (plotLocked(w, uid)) return { ok: false, error: 'locked' };
   if ((w.inventory[`seed:${crop}`] ?? 0) < 1) return { ok: false, error: 'no-seed' };
   const n = clone(w);
   add(n.inventory, `seed:${crop}`, -1);
@@ -244,6 +332,7 @@ export function harvest(w: World, uid: number): Result {
 }
 
 export function collectEggs(w: World): Result {
+  if (!isUnlocked(w, 'coop')) return { ok: false, error: 'locked' };
   if (!w.eggsReady) return { ok: false, error: 'nothing' };
   const n = clone(w);
   n.eggsReady = false;
@@ -279,7 +368,7 @@ export function dailyQuests(w: World): Quest[] {
       : { id: `d${w.day}-words`, title: `Learn ${WATERING_UNLOCK_WORDS} words`, detail: `Clear lessons to fill your word book. At ${WATERING_UNLOCK_WORDS} words you can water crops by reviewing them. Until then, rain waters the farm at night.`, counter: 'words', goal: WATERING_UNLOCK_WORDS, reward: 30, claimed: false },
     { id: `d${w.day}-ship`, title: 'Ship something', detail: 'Put a crop or an egg in the shipping bin. It sells overnight.', counter: 'shipped', goal: 1, reward: 10, claimed: false },
   ];
-  if (w.eggsReady) qs.push({ id: `d${w.day}-eggs`, title: 'Collect eggs', detail: 'The hens have laid. Check the coop.', counter: 'eggs', goal: 1, reward: 10, claimed: false });
+  if (w.eggsReady && isUnlocked(w, 'coop')) qs.push({ id: `d${w.day}-eggs`, title: 'Collect eggs', detail: 'The hens have laid. Check the coop.', counter: 'eggs', goal: 1, reward: 10, claimed: false });
   return qs;
 }
 

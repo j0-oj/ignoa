@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  CROPS, RIPE, wateringUnlocked, claimQuest, dueQueue, harvest, plant, priceOf, questProgress, review, ship, shuffle, mathRng, water, sleep,
+  CROPS, RIPE, wateringUnlocked, claimQuest, markBoardSeen, nextUnlock, dueQueue, harvest, plant, priceOf, questProgress, review, ship, shuffle, mathRng, water, sleep,
   type CropId, type Lesson, type NounItem,
 } from '@ignoa/engine';
 import content from '@ignoa/content/build/lessons.json';
@@ -45,6 +45,8 @@ const cropName = (uid: number) => {
 /* ---------------------------------------------------------- notice board (close-up) */
 function NoticeBoard({ atlas }: { atlas: Atlas }) {
   const world = useWorld((s) => s.world)!;
+  // Reading the board clears its yellow "!"
+  useEffect(() => { const ws = useWorld.getState(); ws.set(markBoardSeen(ws.world!)); }, [world.day, world.quests.length]);
   const s = world.summary;
   return (
     <div className="board-panel pop">
@@ -68,6 +70,19 @@ function NoticeBoard({ atlas }: { atlas: Atlas }) {
       </div>
       <div className="pin-col">
         <h3>Today’s quests · Day {world.day}</h3>
+        <QuestList />
+      </div>
+      <button className="btn close-x" onClick={close} aria-label="Close">✕</button>
+    </div>
+  );
+}
+
+/** Today's quests: on the notice board and in Menu → Quests. */
+export function QuestList() {
+  const world = useWorld((s) => s.world)!;
+  const next = nextUnlock(world);
+  return (
+    <>
         <ul className="quests">
           {world.quests.map((q) => {
             const have = questProgress(world, q);
@@ -87,9 +102,8 @@ function NoticeBoard({ atlas }: { atlas: Atlas }) {
             );
           })}
         </ul>
-      </div>
-      <button className="btn close-x" onClick={close} aria-label="Close">✕</button>
-    </div>
+        {next && <div className="q-next">Next unlock at <b>{next.words} words</b> ({world.dictionary.length} now): {next.title}</div>}
+    </>
   );
 }
 
@@ -215,7 +229,7 @@ function SleepPanel() {
       <div className="q" style={{ fontSize: 24 }}>Go to sleep?</div>
       <div className="gl">Day {world.day} ends. {!wateringUnlocked(world) ? 'Rain will water your crops tonight.' : dry ? `${dry} crop${dry > 1 ? 's' : ''} still need${dry > 1 ? '' : 's'} water and won’t grow tonight.` : 'All your crops are watered.'}</div>
       <div className="opts">
-        <button className="btn gold" onClick={() => { const ws = useWorld.getState(); ws.set(sleep(ws.world!)); ws.open({ kind: 'morning' }); }}>Sleep 😴</button>
+        <button className="btn gold" onClick={() => { const ws = useWorld.getState(); ws.set(sleep(ws.world!)); void ws.saveNow(); ws.open({ kind: 'morning' }); }}>Sleep 😴</button>
         <button className="btn" onClick={close}>Not yet</button>
       </div>
     </div>

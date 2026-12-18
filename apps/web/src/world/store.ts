@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { PLACE_ERROR_TEXT, WATERING_UNLOCK_WORDS, migrateWorld, newWorld, type MapId, type PlaceError, type Result, type World } from '@ignoa/engine';
-import { loadWorld, saveWorld } from '../save/db';
+import { loadWorld, resetSave, saveWorld } from '../save/db';
 
 /** Overlays opened from the top-down maps (front-facing close-ups and small panels). */
 export type Overlay =
@@ -27,6 +27,9 @@ interface WorldState {
   decor: Decor;
   overlay: Overlay;
   toast: string | null;
+  menuOpen: boolean;
+  /** When the world was last saved (ms). */
+  savedAt: number | null;
 
   boot(): Promise<void>;
   apply(r: Result, success?: string): boolean;
@@ -36,6 +39,11 @@ interface WorldState {
   setDecor(d: Partial<Decor>): void;
   open(o: Overlay): void;
   say(text: string): void;
+  setMenu(open: boolean): void;
+  /** Save right now (menu Save, and every time you sleep). */
+  saveNow(): Promise<void>;
+  /** Wipe the save and start again in bed on Day 1. */
+  newGame(): Promise<void>;
 }
 
 const ERROR_TEXT: Record<string, string> = {
@@ -61,6 +69,8 @@ export const useWorld = create<WorldState>((set, get) => ({
   decor: { sel: null, ghost: null },
   overlay: null,
   toast: null,
+  menuOpen: false,
+  savedAt: null,
 
   async boot() {
     const saved = await loadWorld().catch(() => null);
@@ -83,7 +93,25 @@ export const useWorld = create<WorldState>((set, get) => ({
   set(world) {
     set({ world });
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => void saveWorld(world), 300);
+    saveTimer = setTimeout(() => void saveWorld(world).then(() => set({ savedAt: Date.now() })), 300);
+  },
+
+  setMenu(open) {
+    set({ menuOpen: open });
+  },
+  async saveNow() {
+    clearTimeout(saveTimer);
+    const w = get().world;
+    if (!w) return;
+    await saveWorld(w);
+    set({ savedAt: Date.now() });
+  },
+  async newGame() {
+    clearTimeout(saveTimer);
+    await resetSave();
+    const w = newWorld();
+    await saveWorld(w);
+    set({ world: w, map: 'room', arrive: null, decorating: false, overlay: null, menuOpen: false, savedAt: Date.now() });
   },
 
   goTo(map, arrive) {

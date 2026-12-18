@@ -8,6 +8,9 @@ import { Results } from './screens/Results';
 import { TopDown } from './world/TopDown';
 import { WORLD_SPRITES } from './world/render';
 import { useWorld } from './world/store';
+import { MAP_SPRITES, MapScreen, TravelCard } from './screens/MapScreen';
+import { Levels } from './screens/Levels';
+import { Menu } from './ui/Menu';
 
 /** Scale the 840×392 landscape frame to fit the screen, keeping whole-pixel sharpness where possible. */
 function useFit() {
@@ -31,7 +34,7 @@ export function App() {
 
   useEffect(() => {
     void useWorld.getState().boot();
-    loadAtlas([...SCHOOL_SPRITES, ...CAVE_SPRITES, ...BATTLE_SPRITES, ...WORLD_SPRITES])
+    loadAtlas([...SCHOOL_SPRITES, ...CAVE_SPRITES, ...BATTLE_SPRITES, ...WORLD_SPRITES, ...MAP_SPRITES])
       .then((a) => {
         if (a.placeholders.length) console.info('Using placeholder art for:', a.placeholders.join(', '));
         setAtlas(a);
@@ -46,6 +49,12 @@ export function App() {
           <div className="loading">{error ?? 'Lighting the lantern…'}</div>
         ) : screen === 'world' ? (
           <TopDown key={mapId} atlas={atlas} mapId={mapId} />
+        ) : screen === 'map' ? (
+          <MapScreen atlas={atlas} />
+        ) : screen === 'travel' ? (
+          <TravelCard atlas={atlas} />
+        ) : screen === 'levels' ? (
+          <Levels atlas={atlas} />
         ) : screen === 'school' || screen === 'ready' ? (
           <School atlas={atlas} />
         ) : screen === 'cave' ? (
@@ -55,6 +64,7 @@ export function App() {
         ) : (
           <Results atlas={atlas} />
         )}
+        {atlas && world && <Menu />}
         <div className={`wipe ${wiping ? 'on' : ''}`} aria-hidden="true">
           <i /><i /><i /><i /><i /><i />
         </div>

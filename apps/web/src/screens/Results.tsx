@@ -7,7 +7,7 @@ import { Icon } from '../ui/bits';
 import { DROP_NAME, DROP_SPRITE } from './Battle';
 
 export function Results({ atlas }: { atlas: Atlas }) {
-  const { screen, drops, lastReward, wasReplay, bonusCoins, lesson, restartLesson, enterCave, backToFarm, toast } = useGame();
+  const { screen, drops, lastReward, wasReplay, bonusCoins, lesson, restartLesson, startLevel, toLevels, openMap, goHome, toast } = useGame();
   const layers = useMemo(() => buildCave(CAVE.worldWidth, (CAVE.monsterX[1] ?? 230) + 44, CAVE.exitX), []);
   const loot = drops.reduce<Record<string, number>>((m, d) => ({ ...m, [d]: (m[d] ?? 0) + 1 }), {});
 
@@ -29,8 +29,10 @@ export function Results({ atlas }: { atlas: Atlas }) {
               <br />Words you missed go into tomorrow’s watering cards.
             </div>
             <div className="rowb">
-              <button className="btn" onClick={enterCave}>↺ Replay floor (15)</button>
-              <button className="btn gold" onClick={backToFarm}>Back to the farm ▶</button>
+              <button className="btn" onClick={() => startLevel(true)}>↺ Replay floor (15)</button>
+              <button className="btn" onClick={toLevels}>Level board</button>
+              <button className="btn" onClick={() => openMap()}>🗺 Map</button>
+              <button className="btn gold" onClick={() => goHome('farm')}>🏠 Home ▶</button>
             </div>
           </div>
         ) : (
@@ -40,7 +42,10 @@ export function Results({ atlas }: { atlas: Atlas }) {
             <p style={{ fontSize: 15, lineHeight: 1.4, margin: '6px 0 16px' }}>
               Losing restarts the lesson from the warm-up. Every question you missed is now in your review pile, so tomorrow’s crops will ask about them.
             </p>
-            <button className="btn gold" onClick={restartLesson}>Restart lesson ▶</button>
+            <div className="rowb">
+              <button className="btn" onClick={toLevels}>Level board</button>
+              <button className="btn gold" onClick={restartLesson}>Restart lesson ▶</button>
+            </div>
           </div>
         )}
       </div>
