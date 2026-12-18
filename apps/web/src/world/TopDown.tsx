@@ -41,7 +41,7 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
   const map = MAPS[mapId];
   const { world, decorating, decor, overlay, toast, arrive } = useWorld();
   const layout = world!.maps[mapId];
-  const base = useMemo(() => (mapId === 'room' ? buildRoomBase(map) : buildFarmBase(map, atlas)), [mapId, map, atlas]);
+  const base = useMemo(() => (mapId === 'room' ? buildRoomBase(map, atlas) : buildFarmBase(map, atlas)), [mapId, map, atlas]);
   const keys = useRef(new Set<string>());
   const me = useRef<GridWalker>(spawn());
   const hitRef = useRef<HTMLDivElement>(null);
@@ -303,10 +303,10 @@ export function TopDown({ atlas, mapId }: { atlas: Atlas; mapId: MapId }) {
   );
 }
 
-/** Walk frames from the art pack when they exist; until then a 1px footstep bob tied to distance walked. */
+/** Walk frames from the art pack (2 per tile, so the feet alternate tile to tile); idles when still; stand-in as fallback. */
 function drawFarmer(c: CanvasRenderingContext2D, atlas: Atlas, p: GridWalker) {
   const x = Math.round(p.x + p.bumpX), y = Math.round(p.y + p.bumpY);
-  const frame = Math.floor(p.walked / 4) % 4;
+  const frame = Math.floor(p.walked / (T / atlas.farmerWalk.framesPerTile)) % 4;
   const walkName = `farmer_n1_walk_${p.dir}_${frame}`, idleName = `farmer_n1_idle_${p.dir}`;
   c.fillStyle = 'rgba(43,29,42,.28)';
   const step = p.moving ? Math.floor(p.walked / 8) % 2 : 0;

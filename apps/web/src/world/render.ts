@@ -10,7 +10,9 @@ export const WORLD_SPRITES = [
   ...['carrot', 'potato', 'cabbage', 'strawberry'].flatMap((c) => [0, 1, 2, 3].map((s) => `crop_${c}_${s}`)),
   ...['carrot', 'potato', 'cabbage', 'strawberry'].map((c) => `icon_crop_${c}`),
   'npc_chicken_idle_0', 'npc_chicken_idle_1', 'npc_chicken_brown_idle_0', 'npc_chicken_brown_idle_1', 'npc_cow_idle_0', 'npc_cow_idle_1',
-  'farmer_standin', 'farmer_wake', 'ui_alert_exclaim_0', 'ui_alert_exclaim_1',
+  'farmer_standin', 'farmer_wake', 'prop_farmhouse_exterior',
+  ...['wall_top_0', 'wall_top_1', 'wall_skirting', 'floor_0', 'floor_1', 'floor_2', 'door', 'wall_corner_l', 'wall_corner_r', 'wall_edge_l', 'wall_edge_r'].map((n) => `tile_room_${n}`),
+  ...['h', 'v', 'corner_tl', 'corner_tr', 'corner_bl', 'corner_br', 'gate_l', 'gate_r', 'end'].map((n) => `tile_hedge_${n}`), 'ui_alert_exclaim_0', 'ui_alert_exclaim_1',
   ...(['n1', 'n2', 'n3'] as const).flatMap((p) => (['down', 'up', 'left', 'right'] as const).flatMap((d) => [`farmer_${p}_idle_${d}`, ...[0, 1, 2, 3].map((f) => `farmer_${p}_walk_${d}_${f}`)])), 'farmer_water_down', 'ogonek_float_0', 'ogonek_float_1', 'ogonek_float_2', 'ogonek_float_3', 'prop_nest_eggs',
 ];
 
@@ -21,32 +23,39 @@ const rect = (c: CanvasRenderingContext2D, x: number, y: number, w: number, h: n
 
 /* ---------------------------------------------------------- base maps (fixed parts) */
 
-/** PLACEHOLDER room shell: the art pack has furniture but no interior wall/floor tiles yet. */
-export function buildRoomBase(map: MapDef): HTMLCanvasElement {
+/** My Room shell: art-pack room tiles (2 wall rows, plank floor, door mat), with a code fallback. */
+export function buildRoomBase(map: MapDef, atlas: Atlas): HTMLCanvasElement {
   const cv = document.createElement('canvas');
   cv.width = map.w * T;
   cv.height = map.h * T;
   const c = cv.getContext('2d')!;
-  rect(c, 0, 0, cv.width, 2 * T, '#b58457'); // wall
-  for (let x = 0; x < cv.width; x += 8) rect(c, x, 0, 1, 2 * T - 4, '#9c6d45');
-  rect(c, 0, 2 * T - 4, cv.width, 4, '#6e4529'); // skirting
-  for (let y = 2 * T; y < cv.height; y += 8) {
-    rect(c, 0, y, cv.width, 8, (y / 8) % 2 ? '#c99a6a' : '#c4945f'); // floor boards
-    rect(c, 0, y, cv.width, 1, '#ad7f52');
-    for (let x = ((y / 8) % 2) * 24; x < cv.width; x += 48) rect(c, x, y, 1, 8, '#ad7f52');
-  }
-  // door gap and mat
   const door = map.warps[0]!;
-  rect(c, door.x * T - 4, door.y * T + 10, T + 8, 6, '#5e3b27');
+  if (atlas.has('tile_room_floor_0') && atlas.has('tile_room_wall_top_0')) {
+    const tile = (n: string, x: number, y: number) => c.drawImage(atlas.get(n).img, x * T, y * T);
+    for (let y = 0; y < map.h; y++)
+      for (let x = 0; x < map.w; x++) {
+        const last = map.w - 1;
+        if (y === 0) tile(x === 0 ? 'tile_room_wall_corner_l' : x === last ? 'tile_room_wall_corner_r' : `tile_room_wall_top_${(x * 5) % 3 === 0 ? 1 : 0}`, x, y);
+        else if (y === 1) tile('tile_room_wall_skirting', x, y);
+        else if (x === door.x && y === door.y) tile('tile_room_door', x, y);
+        else if (x === 0) tile('tile_room_wall_edge_l', x, y);
+        else if (x === last) tile('tile_room_wall_edge_r', x, y);
+        else tile(`tile_room_floor_${(x * 7 + y * 3) % 5 === 0 ? 1 : (x + y * 11) % 13 === 0 ? 2 : 0}`, x, y);
+      }
+    return cv;
+  }
+  rect(c, 0, 0, cv.width, 2 * T, '#b58457'); // fallback wall
+  for (let x = 0; x < cv.width; x += 8) rect(c, x, 0, 1, 2 * T - 4, '#9c6d45');
+  rect(c, 0, 2 * T - 4, cv.width, 4, '#6e4529');
+  for (let y = 2 * T; y < cv.height; y += 8) {
+    rect(c, 0, y, cv.width, 8, (y / 8) % 2 ? '#c99a6a' : '#c4945f');
+    rect(c, 0, y, cv.width, 1, '#ad7f52');
+  }
   rect(c, door.x * T, door.y * T + 2, T, 8, '#a8744b');
-  // frame
-  c.strokeStyle = '#2b1d2a';
-  c.lineWidth = 2;
-  c.strokeRect(1, 1, cv.width - 2, cv.height - 2);
   return cv;
 }
 
-/** Farm ground from the art pack's tiles, plus a PLACEHOLDER farmhouse and hedge (no exterior art yet). */
+/** Farm ground, hedge and farmhouse from the art pack (code-drawn fallbacks if a sprite is missing). */
 export function buildFarmBase(map: MapDef, atlas: Atlas): HTMLCanvasElement {
   const cv = document.createElement('canvas');
   cv.width = map.w * T;
@@ -59,11 +68,30 @@ export function buildFarmBase(map: MapDef, atlas: Atlas): HTMLCanvasElement {
       const img = isPath(x, y) ? path : (x * 7 + y * 13) % 11 === 0 ? flowers : grass;
       c.drawImage(img.img, x * T, y * T);
     }
-  // hedge border
-  for (let x = 0; x < map.w; x++) for (const y of [0, map.h - 1]) hedge(c, x * T, y * T);
-  for (let y = 0; y < map.h; y++) {
-    hedge(c, 0, y * T);
-    if (!FARM_GATE.some((g) => g.y === y)) hedge(c, (map.w - 1) * T, y * T);
+  // hedge border (art tiles when present; the gap on the right is the gate to the village)
+  const hasHedge = atlas.has('tile_hedge_h');
+  const gate = (y: number) => FARM_GATE.some((g) => g.y === y);
+  const R = map.w - 1, B = map.h - 1;
+  const hedgeAt = (x: number, y: number) => {
+    if (!hasHedge) return hedge(c, x * T, y * T);
+    let n = 'tile_hedge_h';
+    if (x === 0 && y === 0) n = 'tile_hedge_corner_tl';
+    else if (x === R && y === 0) n = 'tile_hedge_corner_tr';
+    else if (x === 0 && y === B) n = 'tile_hedge_corner_bl';
+    else if (x === R && y === B) n = 'tile_hedge_corner_br';
+    else if (x === R && (gate(y + 1) || gate(y - 1))) n = 'tile_hedge_end';
+    else if (x === 0 || x === R) n = 'tile_hedge_v';
+    c.drawImage(atlas.get(n).img, x * T, y * T);
+  };
+  for (let x = 0; x < map.w; x++) for (const y of [0, B]) hedgeAt(x, y);
+  for (let y = 1; y < B; y++) {
+    hedgeAt(0, y);
+    if (!gate(y)) hedgeAt(R, y);
+  }
+  if (atlas.has('prop_farmhouse_exterior')) {
+    // 6×4 tiles, door at column 3 of the bottom row = the FARMHOUSE door tile
+    draw(c, atlas.get('prop_farmhouse_exterior'), (FARMHOUSE.x + FARMHOUSE.w / 2) * T, (FARMHOUSE.y + FARMHOUSE.h) * T);
+    return cv;
   }
   // farmhouse (placeholder)
   const hx = FARMHOUSE.x * T, hy = FARMHOUSE.y * T, hw = FARMHOUSE.w * T, hh = FARMHOUSE.h * T;

@@ -5,6 +5,7 @@ import { IN_LESSON, useGame } from '../game/store';
 import { useWorld } from '../world/store';
 import { QuestList } from '../world/Panels';
 import { DROP_NAME } from '../screens/Battle';
+import { spriteSrc } from '../art/atlas';
 
 const lessons = content.lessons as unknown as Lesson[];
 const WORDS = Object.fromEntries(lessons.flatMap((l) => l.items.map((i) => [i.id, i])));
@@ -39,20 +40,20 @@ export function Menu() {
                 <div className="menu-grid">
                   {inLesson ? (
                     <>
-                      <button className="menu-tile gold" onClick={close}><i>▶</i>Resume</button>
-                      <button className="menu-tile" onClick={() => setPage('leave')}><i>🚪</i>{screen === 'school' || screen === 'ready' ? 'Leave class' : 'Leave the cave'}</button>
+                      <button className="menu-tile gold" onClick={close}><Ic n="resume" e="▶" />Resume</button>
+                      <button className="menu-tile" onClick={() => setPage('leave')}><Ic n="leave" e="🚪" />{screen === 'school' || screen === 'ready' ? 'Leave class' : 'Leave the cave'}</button>
                     </>
                   ) : (
-                    <button className="menu-tile" onClick={() => go(openMap)}><i>🗺</i>Map</button>
+                    <button className="menu-tile" onClick={() => go(openMap)}><Ic n="map" e="🗺" />Map</button>
                   )}
-                  <button className="menu-tile" onClick={() => setPage('quests')}><i>📜</i>Quests</button>
-                  <button className="menu-tile" onClick={() => setPage('bag')}><i>🎒</i>Bag</button>
-                  <button className="menu-tile" onClick={() => setPage('words')}><i>📖</i>Word book</button>
+                  <button className="menu-tile" onClick={() => setPage('quests')}><Ic n="quests" e="📜" />Quests</button>
+                  <button className="menu-tile" onClick={() => setPage('bag')}><Ic n="bag" e="🎒" />Bag</button>
+                  <button className="menu-tile" onClick={() => setPage('words')}><Ic n="wordbook" e="📖" />Word book</button>
                   {!inLesson && (
                     <>
-                      <button className="menu-tile" onClick={() => void saveNow().then(() => { setSaved(true); setTimeout(() => setSaved(false), 1600); })}><i>💾</i>{saved ? 'Saved ✓' : 'Save'}</button>
-                      <button className="menu-tile" onClick={() => go(() => goHome('room'))}><i>🏠</i>Go home</button>
-                      <button className="menu-tile" onClick={() => setPage('settings')}><i>⚙</i>Settings</button>
+                      <button className="menu-tile" onClick={() => void saveNow().then(() => { setSaved(true); setTimeout(() => setSaved(false), 1600); })}><Ic n="save" e="💾" />{saved ? 'Saved ✓' : 'Save'}</button>
+                      <button className="menu-tile" onClick={() => go(() => goHome('room'))}><Ic n="home" e="🏠" />Go home</button>
+                      <button className="menu-tile" onClick={() => setPage('settings')}><Ic n="settings" e="⚙" />Settings</button>
                     </>
                   )}
                 </div>
@@ -69,7 +70,7 @@ export function Menu() {
             {page === 'settings' && (
               <SubPage title="Settings" back={() => setPage('main')}>
                 <p>Start a brand-new game: Day 1, empty word book, a fresh farm. This deletes your current save on this device.</p>
-                <button className="btn" onClick={() => setPage('newgame')}>Start a new game…</button>
+                <button className="btn" onClick={() => setPage('newgame')}><Ic n="newgame" e="" /> Start a new game…</button>
               </SubPage>
             )}
             {page === 'newgame' && (
@@ -141,4 +142,10 @@ function WordBook() {
       })}
     </div>
   );
+}
+
+/** Pixel menu icon from the art pack, emoji if the sprite is missing. */
+function Ic({ n, e }: { n: string; e: string }) {
+  const src = spriteSrc(`icon_menu_${n}`);
+  return <i>{src ? <img className="px-icon" src={src} alt="" width={32} height={32} /> : e}</i>;
 }

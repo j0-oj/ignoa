@@ -20,11 +20,14 @@ export interface Atlas {
   get(name: string): Sprite;
   has(name: string): boolean;
   battleLayout: BattleLayout;
+  /** Farmer walk timing from the art pack: frames shown per tile walked. */
+  farmerWalk: { tileMs: number; framesPerTile: number };
   placeholders: string[];
 }
 
 interface SpriteFile {
   battleLayout: BattleLayout;
+  farmerWalk?: { tileMs: number; framesPerTile: number };
   sprites: Record<string, { file: string; w: number; h: number; ax: number; ay: number }>;
 }
 
@@ -36,10 +39,15 @@ const loadImage = (src: string) =>
     img.src = src;
   });
 
+let spriteFiles: Record<string, string> = {};
+/** URL of a sprite's PNG for HTML UI (menu icons etc.), or undefined if the pack doesn't have it. */
+export const spriteSrc = (name: string): string | undefined => spriteFiles[name];
+
 /** Loads only the sprites a screen needs, plus code-drawn placeholders for art that doesn't exist yet. */
 export async function loadAtlas(names: string[]): Promise<Atlas> {
   const base = `${import.meta.env.BASE_URL}art/`;
   const meta = (await (await fetch(`${base}sprites.json`)).json()) as SpriteFile;
+  spriteFiles = Object.fromEntries(Object.entries(meta.sprites).map(([n, s]) => [n, base + s.file]));
   const map = new Map<string, Sprite>();
   await Promise.all(
     names
@@ -61,6 +69,7 @@ export async function loadAtlas(names: string[]): Promise<Atlas> {
     },
     has: (name) => map.has(name),
     battleLayout: meta.battleLayout,
+    farmerWalk: meta.farmerWalk ?? { tileMs: 190, framesPerTile: 2 },
     placeholders: [...map.entries()].filter(([, s]) => s.placeholder).map(([n]) => n),
   };
 }
