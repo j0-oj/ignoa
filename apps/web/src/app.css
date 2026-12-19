@@ -3,13 +3,15 @@ html, body, #root { margin: 0; height: 100%; }
 body { background: #120d1a; color: var(--paper); font-family: var(--font); overflow: hidden; -webkit-tap-highlight-color: transparent; }
 
 /* ---------- landscape frame: 840×392 design space scaled to the screen */
-.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+.viewport { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; /* the unscaled 840px frame must not widen the page (mobile browsers zoom out to fit it) */
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.frame { flex: none; }
 .frame { position: relative; width: 840px; height: 392px; transform-origin: center; overflow: hidden; background: var(--cave-0); }
 .stage { position: absolute; inset: 0; }
 .world { position: absolute; inset: 0; width: 840px; height: 392px; image-rendering: pixelated; image-rendering: crisp-edges; }
 .ui { position: absolute; inset: 0; }
 .rotate { display: none; }
-@media (orientation: portrait) and (max-width: 700px) {
+@media (orientation: portrait) and (max-width: 700px), (orientation: portrait) and (pointer: coarse) {
   .rotate { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; background: var(--cave-0); text-align: center; padding: 24px; font-size: 18px; }
   .rotate b { font-size: 40px; color: var(--gold); }
 }
@@ -286,3 +288,8 @@ img.ico { image-rendering: pixelated; vertical-align: middle; }
 .px-icon { image-rendering: pixelated; display: block; }
 .btn .px-icon, .btn > i { display: inline-block; vertical-align: -9px; }
 .btn > i .px-icon { width: 24px; height: 24px; }
+
+/* ---------- touch: no keyboard hints; small buttons get a bigger invisible hit area (frame can scale below 1 on small phones) */
+@media (pointer: coarse) { .key { display: none; } }
+.btn.small { position: relative; }
+.menu-btn::after, .close-x::after, .btn.small::after, .decor-toggle::after { content: ''; position: absolute; inset: -10px; }

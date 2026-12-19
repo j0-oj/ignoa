@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useRef, useEffect, useLayoutEffect, useState, type RefObject } from "react";
 import { loadAtlas, type Atlas } from './art/atlas';
 import { useGame } from './game/store';
 import { School, SCHOOL_SPRITES } from './screens/School';
@@ -14,19 +14,29 @@ import { Menu } from './ui/Menu';
 import { LOCATION_SPRITES, Location } from './screens/Location';
 
 /** Scale the 840×392 landscape frame to fit the screen, keeping whole-pixel sharpness where possible. */
-function useFit() {
+/** Fits inside the viewport's content box, which is already inset by the notch / home-bar safe areas. */
+function useFit(ref: RefObject<HTMLDivElement | null>) {
   const [scale, setScale] = useState(1);
   useLayoutEffect(() => {
-    const fit = () => setScale(Math.max(0.3, Math.min(window.innerWidth / 840, window.innerHeight / 392)));
+    const el = ref.current!;
+    const fit = () => {
+      const cs = getComputedStyle(el);
+      const w = el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      const h = el.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      setScale(Math.max(0.3, Math.min(w / 840, h / 392)));
+    };
     fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
-  }, []);
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    window.addEventListener('orientationchange', fit);
+    return () => { ro.disconnect(); window.removeEventListener('orientationchange', fit); };
+  }, [ref]);
   return scale;
 }
 
 export function App() {
-  const scale = useFit();
+  const vp = useRef<HTMLDivElement>(null);
+  const scale = useFit(vp);
   const [atlas, setAtlas] = useState<Atlas | null>(null);
   const [error, setError] = useState<string | null>(null);
   const { screen, wiping, battleIndex } = useGame();
@@ -44,7 +54,7 @@ export function App() {
   }, []);
 
   return (
-    <div className="viewport">
+    <div className="viewport" ref={vp}>
       <div className="frame" style={{ transform: `scale(${scale})` }}>
         {!atlas || !world ? (
           <div className="loading">{error ?? 'Lighting the lantern…'}</div>
